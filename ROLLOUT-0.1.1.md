@@ -24,6 +24,16 @@ The full snapshot contained 61 paths and 257,292 bytes, including the remote che
 
 The session still lacks writable root `.git` and `.codex` metadata in its access profile; the private remote is a real off-device backup, not an initialized local checkout. The Codex app session list and targeted Horizon metadata lookup failed on repeat, so no handoff was sent to an unverified or retired recipient.
 
+### Follow-up verification — December 21 Pacific, later checkpoint
+
+Josh reaffirmed the requested live configuration and adoption across all three workspaces, standing communication authority, and independent verification rather than accepting executive assurances. Current access policy still explicitly protects the core's `.git` and `.codex` paths and does not permit an escalated shell approval in this session. Both paths remain absent at the core root. The checked Apex HQ/game roots and Horizon project/review workspaces likewise lack a root project `.codex/config.toml`; searched root executive documents did not establish an explicit 0.1.1 adoption. These are observations of the checked paths, not proof about every possible launch/config layer. Neither project is marked adopted.
+
+The app's thread listing again failed. The current Horizon appointment was corroborated in the local session index (the previous executive is explicitly former); a directly authorized coordination message to the appointed thread returned a Codex app request error. Delivery is unconfirmed, so do not repeatedly send it without checking receipt. Apex's prior session is explicitly retired; the new app thread could not be resolved through the failing transport. No communication was sent to the retired executive. A visual surface inventory did not expose a working Codex messaging surface. The approved handoff remains ready in ADOPTION.md, and the paused Horizon development was not resumed.
+
+Next evidence to check: actual receiver/receipt, project-local pin and reconciliation, actual trusted launch root and configuration, first eligible worker's recorded model/effort plus an intentional stronger override, and unchanged independent gates and backlog custody. A file or an executive assertion is not evidence of effective routing by itself. Record this at the next ordinary safe coordination checkpoint; do not create parallel queues or resume paused work for factory measurement.
+
+Creative model-selection research is recorded in [the advisory note](research/CREATIVE-MODEL-ROUTING-2026-12-21.md). Sol High/Extra High remains a reasonable starting point, not a proven universal creative optimum. No pinned framework contents were changed, no new gates were added, and no live worker default was altered in this follow-up.
+
 ## Order of work
 
 1. Verify the reviewed foundation and off-device backup. No source or metadata write outside actual access.

@@ -29,6 +29,10 @@ This index separates common active guidance from source contributions, optional 
 | Portable records and profiling proposals | [Horizon infrastructure candidates](contributions/project-horizon/03-infrastructure.md) |
 | Knowledge exchange and challenge | [Apex exchange guide](contributions/apex-riviera/EXCHANGE-GUIDE-v1.0.0.md), [Horizon exchange](contributions/project-horizon/README.md), [reciprocal review](contributions/apex-riviera/RECIPROCAL-REVIEW-v1.3.0.md) |
 
+## Advisory research
+
+- [Creative model routing — 21 December 2026](research/CREATIVE-MODEL-ROUTING-2026-12-21.md): public creative-writing and model guidance, the bounded studio trial, and proposed selective routing for creative exploration. Not a qualified creative-quality comparison or a new mandatory process.
+
 ## Pending reciprocal review
 
 Inventory from the initial local audit. These items were observed in originating project records but are not published Studio-Core contributions yet. Request the originating executive's approved sanitized edition or read an already authorized review copy; not an automatic private-file transfer.
