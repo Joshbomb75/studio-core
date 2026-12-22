@@ -10,7 +10,8 @@ The goal: a new project can inherit the studio's proven creative, engineering, d
 
 | Surface | Purpose |
 | --- | --- |
-| [Framework 0.1.1](framework/0.1.1/EXECUTIVE.md) | Current canonical operating foundation, with linked discipline guides |
+| [DevOps handoff](HANDOFF.md) | Current factory state, priorities and next permitted work; read first when resuming Studio-Core |
+| [Framework 0.1.2](framework/0.1.2/EXECUTIVE.md) | Current canonical operating foundation, with linked discipline guides |
 | [New project starter](starter/README.md) | Create a clean, self-contained project from a pinned factory edition |
 | [Adoption and qualification](ADOPTION.md) | Incremental evaluation and transition of Apex Riviera and Project Horizon |
 | [Initial verification record](QUALIFICATION.md) | What was tested, what remains unproven and the next decision |
@@ -21,7 +22,7 @@ The goal: a new project can inherit the studio's proven creative, engineering, d
 
 ## Current state
 
-Framework **0.1.1** builds on [0.1.0](framework/0.1.0/EXECUTIVE.md). It includes owner-confirmed Sol High fallback guidance, continuing executive-originated creative discovery, codebase/context stewardship, and a non-disruptive migration method. The new starter uses 0.1.1. Refer to the rollout record for actual project adoption, not an assumption of live configuration.
+Framework **0.1.2** builds on [0.1.1](framework/0.1.1/EXECUTIVE.md) and [0.1.0](framework/0.1.0/EXECUTIVE.md). It adds a durable executive-conviction charter, regular proportionate adversarial design teams, and outcome-driven time-bounded shifts with checkpoints that do not require routine stops. It retains the approved Sol High worker fallback, executive-originated creative discovery, codebase/context stewardship, and non-disruptive adoption. The new starter uses 0.1.2. Refer to the current handoff and prior rollout for actual project adoption, not an assumption of live configuration.
 
 - The two executives retain their own vision, source, approvals, queue, integration, artifacts, and delivery decisions.
 - The framework is copied into a new project at an explicit edition. Existing projects adopt by reference or pin a reviewed copy. There is no automatic upgrade or network dependency.

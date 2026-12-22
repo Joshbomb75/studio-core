@@ -89,6 +89,18 @@ class StarterTests(unittest.TestCase):
                 self.assertTrue(target.is_relative_to(p), f"{md}: {link}")
                 self.assertTrue(target.exists(), f"{md}: {link}")
 
+    def test_current_cold_start_carries_leadership_and_shift_guidance(self):
+        p = create_project(self.root / "cold-start", "Cold start", "software")
+        executive = (p / "studio/core/EXECUTIVE.md").read_text(encoding="utf-8")
+        creative = (p / "studio/core/CREATIVE.md").read_text(encoding="utf-8")
+        delivery = (p / "studio/core/DELIVERY.md").read_text(encoding="utf-8")
+        entry = (p / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Executive conviction", executive)
+        self.assertIn("adversarial design teams a regular practice", creative)
+        self.assertIn("checkpoint, not a stop condition", delivery)
+        self.assertIn("checkpoint", entry)
+        self.assertIn("studio/core/EXECUTIVE.md", entry)
+
     def test_changed_edition_is_rejected_before_output(self):
         target = self.root / "tampered"
 

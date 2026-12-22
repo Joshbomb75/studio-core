@@ -4,7 +4,7 @@ This index separates common active guidance from source contributions, optional 
 
 ## Canonical foundation
 
-[0.1.1](framework/0.1.1/EXECUTIVE.md) — current edition. Adds explicit cleanup, backlog preservation and ongoing creative discovery, and records the approved project-scoped worker fallback. [0.1.0](framework/0.1.0/EXECUTIVE.md) remains pinned for older installations. [New-project generator](starter/README.md) copies the current edition. [Rollout evidence](ROLLOUT-0.1.1.md) distinguishes preparation from actual migration.
+[0.1.2](framework/0.1.2/EXECUTIVE.md) - current edition. Adds durable executive conviction, regular adversarial design teams for meaningful creative choices, and outcome-driven time-bounded shifts with nonblocking checkpoints. Retains [0.1.1](framework/0.1.1/EXECUTIVE.md) cleanup, backlog custody, creative discovery and worker fallback; [0.1.0](framework/0.1.0/EXECUTIVE.md) and 0.1.1 remain pinned. [New-project generator](starter/README.md) copies the current edition. [Current handoff](HANDOFF.md) and [prior rollout evidence](ROLLOUT-0.1.1.md) distinguish preparation from actual migration.
 
 ## Reusable capabilities
 
