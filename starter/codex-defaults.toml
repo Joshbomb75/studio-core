@@ -1,0 +1,5 @@
+# Project-scoped fallback for new worker assignments, not the executive.
+# Explicit spawn model/effort can override this; verify effective settings.
+[agents]
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "high"

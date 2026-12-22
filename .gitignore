@@ -1,0 +1,16 @@
+# Never back up private runtime state, credentials, or local output by accident.
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.sqlite-*
+private/
+evidence/
+local/
+out/
+*.zip
+Thumbs.db
+.DS_Store

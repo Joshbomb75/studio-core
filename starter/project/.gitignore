@@ -1,0 +1,11 @@
+# Local captures, runs and other potentially private evidence. Keep sanitized summaries in studio/.
+evidence/
+artifacts/
+out/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+.DS_Store
+Thumbs.db

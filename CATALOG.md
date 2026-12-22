@@ -1,0 +1,45 @@
+# Knowledge and capability catalog
+
+This index separates common active guidance from source contributions, optional qualified tools, historical research, and staged observations. Do not assume a report applies outside its documented scope.
+
+## Canonical foundation
+
+[0.1.1](framework/0.1.1/EXECUTIVE.md) — current edition. Adds explicit cleanup, backlog preservation and ongoing creative discovery, and records the approved project-scoped worker fallback. [0.1.0](framework/0.1.0/EXECUTIVE.md) remains pinned for older installations. [New-project generator](starter/README.md) copies the current edition. [Rollout evidence](ROLLOUT-0.1.1.md) distinguishes preparation from actual migration.
+
+## Reusable capabilities
+
+| Item | Status and boundary |
+| --- | --- |
+| [Track Coverage 0.1.0-rc.1](proposals/apex-riviera/track-coverage/0.1.0-rc.1/README.md) | Independently qualified and documented as adopted by both games for narrow offline diagnosis. Pin SHA-256 `6ebac83d919b10cd4ed141065e9f96f37aeeae37e9e406aa41630d4dca7ab35f`. Not a general evidence validator, game runtime dependency or acceptance authority. Existing project-local fallback remains essential. |
+| [Evidence 0.1.1](contributions/apex-riviera/EVIDENCE-SPEC-v0.1.1.md) | Written convention, E2 independently compared. See [cases](contributions/apex-riviera/EVIDENCE-CASES-v0.1.1.md) and [limitations](contributions/apex-riviera/EVIDENCE-REVIEW-v0.1.1.md). |
+| [Track change review](contributions/apex-riviera/TRACK-CHANGE-REVIEW-v1.0.0.md) | Proven process candidate for qualification, pins, counterexamples and rollback. |
+| [New-project starter](starter/README.md) | Initial self-contained template; local generation tests, not an independently accepted production project. |
+
+## Transferable practice sources
+
+| Topic | Source editions |
+| --- | --- |
+| Temporary teams, executive ownership, parallelism | [Executive delegation 1.0.1](contributions/apex-riviera/EXECUTIVE-DELEGATION-v1.0.1.md), [coordination and evidence](contributions/apex-riviera/COORDINATION-AND-EVIDENCE-v1.1.0.md) |
+| Creative direction, player value, milestones | [Creative and player value 1.0.0](contributions/apex-riviera/CREATIVE-AND-PLAYER-VALUE-v1.0.0.md) |
+| Assignment and evidence integrity, interruptions | [HQ findings](contributions/apex-riviera/HQ-FINDINGS-v1.0.0.md), [response contracts](contributions/apex-riviera/RESPONSE-CONTRACTS-v1.0.0.md) |
+| Transition, revisit, packaging and evidence lessons | [Player evidence 1.2](contributions/apex-riviera/PLAYER-EVIDENCE-v1.2.0.md), [1.4](contributions/apex-riviera/PLAYER-EVIDENCE-v1.4.0.md), [1.5](contributions/apex-riviera/PLAYER-EVIDENCE-v1.5.0.md), [1.6](contributions/apex-riviera/PLAYER-EVIDENCE-v1.6.0.md) |
+| Workstation coordination | [1.1.0](contributions/apex-riviera/WORKSTATION-COORDINATION-v1.1.0.md) supersedes 1.0.0 for coordination; project-specific adoption required. |
+| Compare real revision cycles before committing to tools | [Horizon engine pilot](contributions/project-horizon/01-engine-pilot.md) |
+| Test actual mapped input, interruption, deliberate failure | [Horizon controls and evidence](contributions/project-horizon/02-controls-and-evidence.md) |
+| Portable records and profiling proposals | [Horizon infrastructure candidates](contributions/project-horizon/03-infrastructure.md) |
+| Knowledge exchange and challenge | [Apex exchange guide](contributions/apex-riviera/EXCHANGE-GUIDE-v1.0.0.md), [Horizon exchange](contributions/project-horizon/README.md), [reciprocal review](contributions/apex-riviera/RECIPROCAL-REVIEW-v1.3.0.md) |
+
+## Pending reciprocal review
+
+Inventory from the initial local audit. These items were observed in originating project records but are not published Studio-Core contributions yet. Request the originating executive's approved sanitized edition or read an already authorized review copy; not an automatic private-file transfer.
+
+| Origin | Topic | Proposed next step |
+| --- | --- | --- |
+| Horizon | 04 Exact stop | Review as a portable regression case for first eligible transitions and Track Coverage's bounded scope. |
+| Horizon | 05 Mapped holds | Challenge competing input and action overrides; preserve the distinction between harness and physical device. |
+| Horizon | 06 Render batches | Compare equivalent images and real GPU/CPU timing before assuming fewer draw calls help. |
+| Horizon | 07 Picture and play | Pair the best photograph with actual controllable view/action; assess during Apex milestones when warranted. |
+| Apex | Release skill | Extract generic delivery integrity and recovery method, leaving repo/tag/CI/scan authority local. |
+| Apex + Horizon | Model efficiency | The Dec 21 audit observed 25/25 worker threads on Astra Extra High; the bounded model trial and in-shift pilot inform the initial Sol High fallback recommendation. Actual pilot effectiveness/allowance savings remain unknown. Obtain ordinary comparable results, preserve independent quality and escalation. |
+
+Project-specific private implementation, reports, exact authority and operational state stay with their owners. No live cloud dispatcher or shared operational ledger is part of the catalog.
