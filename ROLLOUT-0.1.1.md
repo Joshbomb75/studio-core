@@ -8,7 +8,7 @@
 
 | Area | State |
 | --- | --- |
-| Studio-Core remote repository | Created privately under Josh's account; verify backed-up ref/tree at completion. |
+| Studio-Core remote repository | Private, verified first full snapshot on `main` at [42584f8](https://github.com/Joshbomb75/studio-core/commit/42584f8240955c4056939dc732dead6346b29aeb). Includes all 60 intended local source files plus the project-scoped configuration for restored checkouts. |
 | Starter | Updated to use pinned 0.1.1 with the approved fallback; 7/7 offline tests passed, and 0.1.0 and 0.1.1 source manifests verified. |
 | Studio-Core current launch workspace | Project default requested; root Git/Codex metadata protected by this session's access profile. Remote config preparation is not effective installation. |
 | Apex Riviera | Handoff prepared in [ADOPTION.md](ADOPTION.md). Direct communication authorized; Codex thread/project listing returned an app request error, so no message was sent in this attempt. Verify current appointment before dispatch. |
@@ -16,7 +16,13 @@
 | Reciprocal learning | Source contributions preserved. Pending lessons remain listed for review. |
 | Portability | Local structure/manifest/config tests precede a real separate project with independently accepted results. |
 
-Track Coverage's preserved 0.1.0-rc.1 offline compatibility suite still passes 28 common vectors and 12,321 interval/deletion cases. Actual worker defaults in running sessions, live project adoption, comparable productivity/allowance effects, and the remote backup verification are separate checks.
+Track Coverage's preserved 0.1.0-rc.1 offline compatibility suite still passes 28 common vectors and 12,321 interval/deletion cases. Actual worker defaults in running sessions, live project adoption, and comparable productivity/allowance effects remain open.
+
+### Backup verification
+
+The full snapshot contained 61 paths and 257,292 bytes, including the remote checkout's `.codex/config.toml` copied from the approved starter adapter. The locally computed exact Git tree SHA-1 `2e784ab9a555eb444698193598359bd365ce9351` matched the GitHub-created tree. The parent was the initial README commit. The non-forced expected-parent update of `main` succeeded; the new commit was retrieved, and its 60 changed paths corresponded exactly to the expected additions (the initial README was already identical). Main readback of the model config, 0.1.1 manifest and original Track Coverage module matched their local Git blob hashes. GitHub's normalized commit reader does not independently return the tree SHA, so the tree comparison is against the tree creation response, reinforced by the commit/ref and selected readbacks. This record is a subsequent update to the verified snapshot, not self-referential evidence of its own commit.
+
+The session still lacks writable root `.git` and `.codex` metadata in its access profile; the private remote is a real off-device backup, not an initialized local checkout. The Codex app session list and targeted Horizon metadata lookup failed on repeat, so no handoff was sent to an unverified or retired recipient.
 
 ## Order of work
 
