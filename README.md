@@ -11,7 +11,7 @@ The goal: a new project can inherit the studio's proven creative, engineering, d
 | Surface | Purpose |
 | --- | --- |
 | [DevOps handoff](HANDOFF.md) | Current factory state, priorities and next permitted work; read first when resuming Studio-Core |
-| [Framework 0.1.2](framework/0.1.2/EXECUTIVE.md) | Current canonical operating foundation, with linked discipline guides |
+| [Framework 0.1.3](framework/0.1.3/EXECUTIVE.md) | Current canonical operating foundation, with linked discipline guides |
 | [New project starter](starter/README.md) | Create a clean, self-contained project from a pinned factory edition |
 | [Adoption and qualification](ADOPTION.md) | Incremental evaluation and transition of Apex Riviera and Project Horizon |
 | [Initial verification record](QUALIFICATION.md) | What was tested, what remains unproven and the next decision |
@@ -22,7 +22,7 @@ The goal: a new project can inherit the studio's proven creative, engineering, d
 
 ## Current state
 
-Framework **0.1.2** builds on [0.1.1](framework/0.1.1/EXECUTIVE.md) and [0.1.0](framework/0.1.0/EXECUTIVE.md). It adds a durable executive-conviction charter, regular proportionate adversarial design teams, and outcome-driven time-bounded shifts with checkpoints that do not require routine stops. It retains the approved Sol High worker fallback, executive-originated creative discovery, codebase/context stewardship, and non-disruptive adoption. The new starter uses 0.1.2. Refer to the current handoff and prior rollout for actual project adoption, not an assumption of live configuration.
+Framework **0.1.3** refines [0.1.2](framework/0.1.2/EXECUTIVE.md)'s executive-conviction charter: ambition, creativity, urgency, making beautiful things, and uncompromising quality; resourcefulness is an execution method. It preserves regular proportionate adversarial design teams, outcome-driven time-bounded shifts with nonblocking checkpoints, the approved Sol High worker fallback, creative discovery, context/codebase stewardship and non-disruptive adoption. [0.1.1](framework/0.1.1/EXECUTIVE.md) and [0.1.0](framework/0.1.0/EXECUTIVE.md) remain pinned. The starter uses 0.1.3. Refer to the current handoff and prior rollout for actual project adoption, not an assumption of live configuration.
 
 - The two executives retain their own vision, source, approvals, queue, integration, artifacts, and delivery decisions.
 - The framework is copied into a new project at an explicit edition. Existing projects adopt by reference or pin a reviewed copy. There is no automatic upgrade or network dependency.

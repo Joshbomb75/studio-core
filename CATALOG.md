@@ -4,7 +4,7 @@ This index separates common active guidance from source contributions, optional 
 
 ## Canonical foundation
 
-[0.1.2](framework/0.1.2/EXECUTIVE.md) - current edition. Adds durable executive conviction, regular adversarial design teams for meaningful creative choices, and outcome-driven time-bounded shifts with nonblocking checkpoints. Retains [0.1.1](framework/0.1.1/EXECUTIVE.md) cleanup, backlog custody, creative discovery and worker fallback; [0.1.0](framework/0.1.0/EXECUTIVE.md) and 0.1.1 remain pinned. [New-project generator](starter/README.md) copies the current edition. [Current handoff](HANDOFF.md) and [prior rollout evidence](ROLLOUT-0.1.1.md) distinguish preparation from actual migration.
+[0.1.3](framework/0.1.3/EXECUTIVE.md) - current edition. Refines the leadership charter to make beauty and craft core values and resourcefulness an execution method. Retains [0.1.2](framework/0.1.2/EXECUTIVE.md) durable conviction, regular adversarial design teams and outcome-driven time-bounded shifts, [0.1.1](framework/0.1.1/EXECUTIVE.md) cleanup, backlog custody, ongoing creativity and worker fallback, and [0.1.0](framework/0.1.0/EXECUTIVE.md). Earlier editions remain pinned. [New-project generator](starter/README.md) copies the current edition. [Current handoff](HANDOFF.md) and [prior rollout evidence](ROLLOUT-0.1.1.md) distinguish preparation from actual migration.
 
 ## Reusable capabilities
 

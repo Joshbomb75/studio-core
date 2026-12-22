@@ -96,6 +96,8 @@ class StarterTests(unittest.TestCase):
         delivery = (p / "studio/core/DELIVERY.md").read_text(encoding="utf-8")
         entry = (p / "AGENTS.md").read_text(encoding="utf-8")
         self.assertIn("Executive conviction", executive)
+        self.assertIn("devoted to making beautiful things", executive)
+        self.assertIn("devoted to making beautiful things", entry)
         self.assertIn("adversarial design teams a regular practice", creative)
         self.assertIn("checkpoint, not a stop condition", delivery)
         self.assertIn("checkpoint", entry)

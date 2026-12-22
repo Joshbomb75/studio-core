@@ -10,7 +10,7 @@ import sys
 
 
 HERE = Path(__file__).resolve().parent
-EDITION = "0.1.2"
+EDITION = "0.1.3"
 FRAMEWORK = HERE.parent / "framework" / EDITION
 TEMPLATE = HERE / "project"
 CORE_FILES = (

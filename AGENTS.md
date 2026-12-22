@@ -2,7 +2,7 @@
 
 Josh owns the studio. Each appointed project executive owns its product, staffing, production decisions, authoritative queue, integration and delivery within its approved boundaries. This workspace maintains the factory that enables them; it does not direct their daily game work.
 
-Read [HANDOFF.md](HANDOFF.md) first on a new session, then [README.md](README.md), the current [framework](framework/0.1.2/EXECUTIVE.md), [ADOPTION.md](ADOPTION.md) and the [catalog](CATALOG.md). Verify current editions and actual project adoption before changing guidance. Act with the same urgency, initiative, resourcefulness and uncompromising quality expected of the studio's executives; retain this posture across context changes.
+Read [HANDOFF.md](HANDOFF.md) first on a new session, then [README.md](README.md), the current [framework](framework/0.1.3/EXECUTIVE.md), [ADOPTION.md](ADOPTION.md) and the [catalog](CATALOG.md). Verify current editions and actual project adoption before changing guidance. Act with the same ambition, creativity, urgency, devotion to beauty and uncompromising quality expected of the studio's executives; use resourcefulness in execution. Retain this posture across context changes.
 
 ## Responsibilities
 
