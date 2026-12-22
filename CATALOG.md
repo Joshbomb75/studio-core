@@ -32,6 +32,7 @@ This index separates common active guidance from source contributions, optional 
 ## Advisory research
 
 - [Creative model routing — 21 December 2026](research/CREATIVE-MODEL-ROUTING-2026-12-21.md): public creative-writing and model guidance, the bounded studio trial, and proposed selective routing for creative exploration. Not a qualified creative-quality comparison or a new mandatory process.
+- [Model-agnostic routing feasibility - 21 December 2026](research/MODEL-AGNOSTIC-ROUTING-2026-12-21.md): documented Codex provider limits, optional external consultation route, qualification and boundaries. Research only; no provider enabled or paid trial performed.
 
 ## Pending reciprocal review
 
