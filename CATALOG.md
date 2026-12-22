@@ -33,6 +33,7 @@ This index separates common active guidance from source contributions, optional 
 
 - [Creative model routing — 21 December 2026](research/CREATIVE-MODEL-ROUTING-2026-12-21.md): public creative-writing and model guidance, the bounded studio trial, and proposed selective routing for creative exploration. Not a qualified creative-quality comparison or a new mandatory process.
 - [Model-agnostic routing feasibility - 21 December 2026](research/MODEL-AGNOSTIC-ROUTING-2026-12-21.md): documented Codex provider limits, optional external consultation route, qualification and boundaries. Research only; no provider enabled or paid trial performed.
+- [Verify delivery where users find it — 22 December 2026](research/DELIVERY-SURFACE-REVIEW-2026-12-22.md): independently checked public artifact, entry-point and evidence metadata; adverse cases distinguish exact targets, visible labels and semantic claims. Portable advisory for recovering partial delivery.
 
 ## Pending reciprocal review
 
@@ -41,10 +42,10 @@ Inventory from the initial local audit. These items were observed in originating
 | Origin | Topic | Proposed next step |
 | --- | --- | --- |
 | Horizon | 04 Exact stop | Read-only staged review; [independent first-eligible transition challenge](research/TRANSITION-EVIDENCE-REVIEW-2026-12-22.md) passed within the pinned diagnostic's structural scope. Publication and project adoption remain pending. |
-| Horizon | 05 Mapped holds | Challenge competing input and action overrides; preserve the distinction between harness and physical device. |
-| Horizon | 06 Render batches | Compare equivalent images and real GPU/CPU timing before assuming fewer draw calls help. |
-| Horizon | 07 Picture and play | Pair the best photograph with actual controllable view/action; assess during Apex milestones when warranted. |
-| Apex | Release skill | Extract generic delivery integrity and recovery method, leaving repo/tag/CI/scan authority local. |
+| Horizon | 05 Mapped holds | Staged note screened read-only against the [published controls lesson](contributions/project-horizon/02-controls-and-evidence.md) and [Apex first-tick cases](contributions/apex-riviera/PLAYER-EVIDENCE-v1.4.0.md). Additional value is the competing mapped/override comparison; challenge it in eligible input work, with harness and physical-device evidence distinct. |
+| Horizon | 06 Render batches | Staged note screened read-only. Local timing and image-equivalence evidence warrants an ordinary scene-specific comparison; it does not isolate a universal cause. Hardware-aware independent reproduction is pending an eligible measurement window. |
+| Horizon | 07 Picture and play | Staged note screened read-only; [current creative guidance](framework/0.1.3/CREATIVE.md) already includes the best still, controllable view and action pairing. Assess the actual decision value during an Apex milestone when warranted. No additional process needed. |
+| Apex | Release skill | [Portable delivery/recovery review](research/DELIVERY-SURFACE-REVIEW-2026-12-22.md) completed against public evidence and independent adverse cases. Live adoption and artifact/runtime requalification remain pending. |
 | Apex + Horizon | Model efficiency | The Dec 21 audit observed 25/25 worker threads on Astra Extra High; the bounded model trial and in-shift pilot inform the initial Sol High fallback recommendation. The Dec 22 bounded metadata recheck found actual Sol usage in a recent Apex design session and continued Astra Extra High across the appointed Horizon cohort; see the [current handoff](HANDOFF.md). Default installation, comparable quality and allowance savings remain unknown. Preserve independent quality and escalation. |
 
 Project-specific private implementation, reports, exact authority and operational state stay with their owners. No live cloud dispatcher or shared operational ledger is part of the catalog.
