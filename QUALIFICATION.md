@@ -38,3 +38,18 @@ Checked official Codex [subagents](https://learn.chatgpt.com/docs/agent-configur
 - Evidence that the creative and nontechnical delivery method improves real product outcomes, not merely documentation.
 
 The next step is the safe adoption/portability exercise in [ADOPTION.md](ADOPTION.md), not a broad infrastructure rewrite.
+
+## 0.1.3 relocation requalification — 22 December 2026 Pacific
+
+After attaching the factory's private repository history and installing the approved local worker config, reran the existing checks and added one reusable recovery regression. `test_relocated_factory_and_populated_software_project` uses the real generator CLI from a copied factory in a different folder. It creates a self-contained local software project with a runnable session-minutes utility, an accepted item, an open defect, a deferred idea, a material decision and an artifact-bound handoff. It then moves both the copied factory and the populated project away from their original locations. A fresh process in the relocated project produces 40 minutes for 15, 25 and 0, rejects a negative duration, and a conflicting generation from the relocated factory refuses to overwrite it. All project bytes, copied edition hashes and internal evidence links are checked after the moves. The fixture records are constructed for the regression; a real executive's creative judgment and acceptance remain to be qualified.
+
+| Check | Observed result |
+| --- | --- |
+| Starter, three consecutive fresh runs | 9/9 each; about 0.99–1.03 s process elapsed locally. |
+| Track Coverage, three consecutive fresh runs | 28 vectors + 12,321 interval/deletion cases each; about 0.12–0.15 s process elapsed locally, established module digest matched. |
+| Framework editions and pins | All 20 guide-file digests across 0.1.0–0.1.3 matched. |
+| Apex native onboarding/config | Verified revision 346, edition manifest and five guides, exact two-key config and preserved onboarding/rollback. Actual ordinary worker fallback, intentional stronger override and outcome verification remain pending. |
+
+The timings are a workstation baseline for these small offline checks. Compare like test scope and environment; use independent acceptance, meaningful user outcomes, first-pass quality, rework, known usage and owner interruptions to judge the actual factory. No model-quality or spending comparison follows from test duration.
+
+**Next real-world qualification.** Run a separately authorized short project with a fresh executive that sees only the generated workspace and Josh's product brief. Require a compelling end-to-end journey, one independently reviewed runnable deliverable, durable bug and deferred idea custody, and a cold-start recovery by a fresh context. Evaluate the same evidence after a material factory change, keeping the earlier edition and failures recoverable. The fixture is the fast regression layer for this trial.

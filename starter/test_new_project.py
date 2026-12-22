@@ -4,6 +4,9 @@ from pathlib import Path
 import hashlib
 import json
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
@@ -88,6 +91,109 @@ class StarterTests(unittest.TestCase):
                 target = (md.parent / link.split("#", 1)[0]).resolve()
                 self.assertTrue(target.is_relative_to(p), f"{md}: {link}")
                 self.assertTrue(target.exists(), f"{md}: {link}")
+
+    def test_relocated_factory_and_populated_software_project(self):
+        factory = self.root / "Recovered Factory"
+        factory.mkdir()
+        shutil.copytree(Path(__file__).resolve().parent, factory / "starter",
+                        ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(FRAMEWORK.parent, factory / "framework")
+        project = self.root / "Session Total"
+        subprocess.run(
+            [sys.executable, "-B", str(factory / "starter/new_project.py"),
+             str(project), "--name", "Session Total", "--kind", "software"],
+            cwd=self.root, check=True, capture_output=True, text=True,
+        )
+
+        # A deliberately small local deliverable and representative project state.
+        # These records are test fixtures, not a claim of executive acceptance.
+        (project / "total_minutes.py").write_text(
+            'import argparse\n'
+            'parser = argparse.ArgumentParser()\n'
+            'parser.add_argument("minutes", type=int, nargs="+")\n'
+            'args = parser.parse_args()\n'
+            'if any(value < 0 for value in args.minutes):\n'
+            '    parser.error("minutes must be nonnegative")\n'
+            'print(sum(args.minutes))\n', encoding="utf-8",
+        )
+        (project / "studio/vision.md").write_text(
+            "# Vision\n\nA local tool that totals session minutes without a spreadsheet.\n",
+            encoding="utf-8",
+        )
+        (project / "studio/backlog.md").write_text(
+            "# Work queue\n\n"
+            "- P-001 accepted: sum session minutes.\n"
+            "- P-002 open defect: support a decimal duration.\n"
+            "- P-003 deferred idea: save a weekly total.\n",
+            encoding="utf-8",
+        )
+        (project / "studio/decisions.md").write_text(
+            "# Decision\n\nD-001: integer minutes first; no external services.\n",
+            encoding="utf-8",
+        )
+        artifact_digest = hashlib.sha256((project / "total_minutes.py").read_bytes()).hexdigest()
+        (project / "studio/state.md").write_text(
+            "# Handoff\n\n"
+            f"Accepted [local artifact](../total_minutes.py), SHA-256 {artifact_digest}.\n"
+            "Next: P-002 from the [work queue](backlog.md).\n",
+            encoding="utf-8",
+        )
+        original_bytes = {
+            path.relative_to(project): path.read_bytes()
+            for path in project.rglob("*") if path.is_file()
+        }
+
+        # Retire the launch path and move the populated project to a new parent.
+        # Both paths are disposable and contained in this test's temporary root.
+        self.assertTrue(factory.resolve().is_relative_to(self.root))
+        retired_factory = self.root / "Different Factory Location"
+        self.assertTrue(retired_factory.resolve().is_relative_to(self.root))
+        factory.rename(retired_factory)
+        destination_parent = self.root / "Second Workspace"
+        destination_parent.mkdir()
+        relocated = destination_parent / "Recovered Session Total"
+        self.assertTrue(project.resolve().is_relative_to(self.root))
+        self.assertTrue(relocated.resolve().is_relative_to(self.root))
+        project.rename(relocated)
+        self.assertFalse(factory.exists())
+        self.assertFalse(project.exists())
+
+        # A fresh process uses only the relocated project and receives the expected
+        # result, including a deliberate rejected input.
+        command = [sys.executable, "-B", "total_minutes.py"]
+        result = subprocess.run(command + ["15", "25", "0"], cwd=relocated,
+                                check=True, capture_output=True, text=True)
+        self.assertEqual(result.stdout.strip(), "40")
+        refused = subprocess.run(command + ["15", "-5"], cwd=relocated,
+                                 capture_output=True, text=True)
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn("minutes must be nonnegative", refused.stderr)
+
+        moved_generator = [sys.executable, "-B", str(retired_factory / "starter/new_project.py")]
+        conflict = subprocess.run(
+            moved_generator + [str(relocated), "--name", "Conflict", "--kind", "software"],
+            cwd=self.root, capture_output=True, text=True,
+        )
+        self.assertEqual(conflict.returncode, 1)
+        self.assertIn("Destination already exists", conflict.stderr)
+
+        self.assertEqual(original_bytes, {
+            path.relative_to(relocated): path.read_bytes()
+            for path in relocated.rglob("*") if path.is_file()
+        })
+        pin = json.loads((relocated / "studio/core-pin.json").read_text(encoding="utf-8"))
+        self.assertEqual(pin["framework_version"], EDITION)
+        self.assertEqual(set(pin["sha256"]), {f"studio/core/{name}" for name in CORE_FILES})
+        for relative, expected in pin["sha256"].items():
+            self.assertEqual(hashlib.sha256((relocated / relative).read_bytes()).hexdigest(),
+                             expected)
+        for md in relocated.rglob("*.md"):
+            for link in re.findall(r"\]\(([^)]+)\)", md.read_text(encoding="utf-8")):
+                if link.startswith(("https://", "http://", "#")):
+                    continue
+                target = (md.parent / link.split("#", 1)[0]).resolve()
+                self.assertTrue(target.is_relative_to(relocated) and target.exists(),
+                                f"{md}: {link}")
 
     def test_current_cold_start_carries_leadership_and_shift_guidance(self):
         p = create_project(self.root / "cold-start", "Cold start", "software")

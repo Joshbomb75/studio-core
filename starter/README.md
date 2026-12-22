@@ -36,7 +36,7 @@ Use a project's existing sources of truth rather than duplicating them if the st
 python -B -m unittest discover -s starter -p "test_*.py" -v
 ```
 
-This tests package generation, configuration syntax, content pins and destination safety. These are offline structural tests; a fresh real executive and a verified non-game deliverable are separate portability experiments.
+This tests package generation, configuration syntax, content pins, destination safety and relocation of a populated software project with a tiny runnable fixture and durable task/evidence records. The separate real-executive portability trial evaluates creative judgment, independent acceptance and actual delivery.
 
 ### Codex default model
 
