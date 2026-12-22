@@ -40,11 +40,11 @@ Inventory from the initial local audit. These items were observed in originating
 
 | Origin | Topic | Proposed next step |
 | --- | --- | --- |
-| Horizon | 04 Exact stop | Review as a portable regression case for first eligible transitions and Track Coverage's bounded scope. |
+| Horizon | 04 Exact stop | Read-only staged review; [independent first-eligible transition challenge](research/TRANSITION-EVIDENCE-REVIEW-2026-12-22.md) passed within the pinned diagnostic's structural scope. Publication and project adoption remain pending. |
 | Horizon | 05 Mapped holds | Challenge competing input and action overrides; preserve the distinction between harness and physical device. |
 | Horizon | 06 Render batches | Compare equivalent images and real GPU/CPU timing before assuming fewer draw calls help. |
 | Horizon | 07 Picture and play | Pair the best photograph with actual controllable view/action; assess during Apex milestones when warranted. |
 | Apex | Release skill | Extract generic delivery integrity and recovery method, leaving repo/tag/CI/scan authority local. |
-| Apex + Horizon | Model efficiency | The Dec 21 audit observed 25/25 worker threads on Astra Extra High; the bounded model trial and in-shift pilot inform the initial Sol High fallback recommendation. Actual pilot effectiveness/allowance savings remain unknown. Obtain ordinary comparable results, preserve independent quality and escalation. |
+| Apex + Horizon | Model efficiency | The Dec 21 audit observed 25/25 worker threads on Astra Extra High; the bounded model trial and in-shift pilot inform the initial Sol High fallback recommendation. The Dec 22 bounded metadata recheck found actual Sol usage in a recent Apex design session and continued Astra Extra High across the appointed Horizon cohort; see the [current handoff](HANDOFF.md). Default installation, comparable quality and allowance savings remain unknown. Preserve independent quality and escalation. |
 
 Project-specific private implementation, reports, exact authority and operational state stay with their owners. No live cloud dispatcher or shared operational ledger is part of the catalog.
