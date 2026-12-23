@@ -6,7 +6,7 @@ Studio Core gives a project executive a way to turn a vision into an independent
 
 Use the [starter](starter/README.md) in a new folder. Give the executive the intended experience and authorized scope. It will explore alternatives, maintain one backlog and carry decisions, evidence and unfinished work forward. The generated folder runs independently of this checkout.
 
-The starter ships [edition 0.1.4](framework/0.1.4/EXECUTIVE.md). This edition connects features to earlier promises, decisions, active assignments and regression checks through the four existing records. Long-term benefits remain to be measured. Existing projects retain their pins until locally reviewed.
+The starter ships [edition 0.1.5](framework/0.1.5/EXECUTIVE.md). Start with the current job and four live records. Follow earlier promises to the decisions, source and checks they affect. Open the relevant practice guides as those decisions arise. Existing projects keep their own pins until locally reviewed.
 
 ## Maintain the factory
 

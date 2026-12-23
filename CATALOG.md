@@ -4,12 +4,15 @@ This index separates common active guidance from source contributions, optional 
 
 ## Current edition
 
-[0.1.4](framework/0.1.4/EXECUTIVE.md) ships in the [starter](starter/README.md). See [adoption](ADOPTION.md) for changes and fallback, and [the handoff](HANDOFF.md) for active commitments.
+[0.1.5](framework/0.1.5/EXECUTIVE.md) ships in the [starter](starter/README.md). See [adoption](ADOPTION.md) for changes and fallback, and [the handoff](HANDOFF.md) for active commitments.
+
+Shorter guides reduced returned command text across unfamiliar short handoffs. Much of the difference came from the guide text itself. Focused reading also helped in a separate comparison on projects with many generated files. Full team output can rise with additional verification. Timing was mixed and some short windows expired. Retain explicit local constraints, investigate changes in review quality and check for missed obligations in ordinary production. Shorter instructions alone cannot establish quality, savings in billed usage or sustained autonomy.
 
 ## Reusable capabilities
 
 | Item | Status and boundary |
 | --- | --- |
+| [Windows page preview 0.1.0](proposals/windows-preview/README.md) | Optional offline diagnostics on a compatible Windows x64 host, for a reviewed self-contained HTML page only. Manifest SHA-256 `0ccd45eef76d6beac3bcb86a1ee54964f785c0fa84b03362d766fafc1dd8b8d6`. No default installation. Inspect the actual captures and keep independent acceptance separate. |
 | [Track Coverage 0.1.0-rc.1](proposals/apex-riviera/track-coverage/0.1.0-rc.1/README.md) | Independently qualified and documented as adopted by both games for narrow offline diagnosis. Pin SHA-256 `6ebac83d919b10cd4ed141065e9f96f37aeeae37e9e406aa41630d4dca7ab35f`. Not a general evidence validator, game runtime dependency or acceptance authority. Existing project-local fallback remains essential. |
 | [Evidence 0.1.1](contributions/apex-riviera/EVIDENCE-SPEC-v0.1.1.md) | Written convention, E2 independently compared. See [cases](contributions/apex-riviera/EVIDENCE-CASES-v0.1.1.md) and [limitations](contributions/apex-riviera/EVIDENCE-REVIEW-v0.1.1.md). |
 | [Track change review](contributions/apex-riviera/TRACK-CHANGE-REVIEW-v1.0.0.md) | Proven process candidate for qualification, pins, counterexamples and rollback. |

@@ -32,7 +32,7 @@ Use a project's existing sources of truth rather than duplicating them if the st
 
 ## Carry a change across sessions
 
-Edition 0.1.4 uses the same four project records. Follow the affected promise from vision through decisions and related tasks into an integrated check. Record active ownership in state and keep the result with the task. Revisit deferred work at its trigger. Capture a recurring process failure and check whether the remedy helps on comparable work. Use existing project systems when they already hold this information.
+Edition 0.1.5 uses the same four project records. Read them at startup and revisit anything that changes. Use a shallow map to locate relevant source and checks. Follow the affected promise from vision through decisions and related tasks into an integrated check, including older evidence where needed. Keep the active handoff short and preserve the history it points to. Use existing project systems when they already hold this information.
 
 The five guide hashes protect the copied framework. Project records are editable. When evidence is private or ignored by Git, preserve a useful sanitized result in the records and keep the original in authorized recoverable storage. For an existing project, see ADOPTION.md in the factory checkout.
 

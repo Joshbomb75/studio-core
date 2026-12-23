@@ -2,6 +2,15 @@
 
 New projects use the [starter](starter/README.md). For existing projects, confirm the current executive, live instructions, queue, source, local decisions, permissions and holds. Coordinate at an authorized safe checkpoint. An available edition never upgrades an existing project automatically.
 
+## From 0.1.4 to 0.1.5
+
+The new edition shortens the entry point and five guides. It starts from the current records and a shallow view of the project, then follows the affected work into earlier decisions, evidence and implementation. Read a changed record again when its authority or facts may have changed. The four record formats, worker settings and approval boundaries remain the same.
+
+1. Leave a running project on its current edition until an authorized checkpoint. Preserve the local entry point, its overrides, five guides, pin, recovery route and current work. Compare the [previous guide](framework/0.1.4/EXECUTIVE.md) with [0.1.5](framework/0.1.5/EXECUTIVE.md). Keep any local creative, resource, safety or release conditions that require more detail.
+2. Generate a disposable clean example with the [starter](starter/README.md). Verify its pin against all five sources. Adopt the guides and matching pin together, merging only applicable entry instructions. Keep the project's populated records and configuration. Retain earlier evidence and link to it when replacing a stale summary.
+3. At the next handoff, check an affected feature against an earlier promise, its latest owner decision and prior verified behavior. Confirm unresolved commitments, independent review, proof for the exact delivered artifact and the next authorized decision. Watch for missed history, rushed acceptance and lost creative alternatives as well as unnecessary reading.
+4. If an obligation becomes harder to recover or the team loses needed guidance, restore the prior verified entry point, guides and pin together. Keep all newer work and evidence. Reproduce the original generator in a separate folder from the [0.1.4 checkout](https://github.com/Joshbomb75/studio-core/tree/b19f5dc8287840a07377e8c624915c1fb1f0ea06). Optional tools have separate adoption and withdrawal instructions.
+
 ## From 0.1.3 to 0.1.4
 
 The four existing project records now connect material changes to earlier promises, decisions, related work, active ownership and checks on the integrated result. Optional worker configuration is unchanged. Game-specific installation details and historical routing evidence stay in Core. Packaging and fixture checks cannot establish an improvement in creative judgment, productivity or prevention.

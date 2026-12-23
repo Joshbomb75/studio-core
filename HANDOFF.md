@@ -4,7 +4,7 @@
 
 ## Current release
 
-[0.1.4](framework/0.1.4/EXECUTIVE.md) is the starter edition. Existing projects retain their pins. The smaller startup path and four-record changes need evidence from ordinary delivery. [Migration and fallback](ADOPTION.md) cover the transition. The [prior handoff](https://github.com/Joshbomb75/studio-core/blob/0c93d1a6534da30cce917cc6cff1184f3bac52bf/HANDOFF.md) preserves appointments, rollout history, adverse findings and earlier delivery evidence.
+[0.1.5](framework/0.1.5/EXECUTIVE.md) is the starter edition. Existing projects retain their pins. Shorter instructions and focused reading reduced returned command text across unfamiliar handoffs. Their effect on ordinary long-term production, timing, creative judgment and rare missed commitments remains open. Use [migration and fallback](ADOPTION.md) at a safe checkpoint. The [prior handoff](https://github.com/Joshbomb75/studio-core/blob/0c93d1a6534da30cce917cc6cff1184f3bac52bf/HANDOFF.md) preserves appointments, rollout history, adverse findings and earlier delivery evidence.
 
 ## Open factory work
 
