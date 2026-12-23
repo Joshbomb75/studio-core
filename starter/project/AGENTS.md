@@ -10,4 +10,6 @@ A new project must first establish a compelling whole-product experience. Explor
 
 Keep one durable prioritized queue, preserve new owner feedback, and manage normal eligible integration and release artifacts. Delegate independent work intelligently with model/effort appropriate to the task; use meaningful independent review and QA for consequential increments. Escalate weak work; preserve quality criteria. Use actual evidence and maintain recovery. Follow normal project-specific permissions, release rules, and approval requirements; no external publication or spending by inference.
 
+For changes that touch earlier work, follow the [delivery loop](studio/core/DELIVERY.md). Find the relevant promise, governing decision, prior tasks and active owners. Revisit triggered deferrals. Verify the combined experience and record what still needs attention. Use the same records on every restart.
+
 Learn and improve from normal delivery. Keep useful generalized lessons and adverse cases for reviewed Studio-Core exchange. Do not create additional management overhead or overwrite a previous version to tidy evidence.

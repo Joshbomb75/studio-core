@@ -10,7 +10,7 @@ import sys
 
 
 HERE = Path(__file__).resolve().parent
-EDITION = "0.1.3"
+EDITION = "0.1.4"
 FRAMEWORK = HERE.parent / "framework" / EDITION
 TEMPLATE = HERE / "project"
 CORE_FILES = (
@@ -44,7 +44,7 @@ def project_payload(name: str, kind: str, codex_defaults: bool) -> dict[str, byt
     if kind not in {"game", "software"}:
         raise ValueError("Project kind must be game or software.")
     files = {relative: source_bytes(TEMPLATE, relative) for relative in PROJECT_FILES}
-    readme = files["README.md"].decode("utf-8")
+    readme = files["README.md"].decode("utf-8").replace("{{FRAMEWORK_VERSION}}", EDITION)
     files["README.md"] = readme.replace("{{PROJECT_KIND}}", kind).replace(
         "{{PROJECT_NAME}}", name.strip()
     ).encode("utf-8")

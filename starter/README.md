@@ -30,6 +30,12 @@ Open a new executive chat in the generated folder and provide Josh's project vis
 
 Use a project's existing sources of truth rather than duplicating them if the structure evolves. There is intentionally no extra required status service or shared-runtime dependency.
 
+## Carry a change across sessions
+
+Edition 0.1.4 uses the same four project records. Follow the affected promise from vision through decisions and related tasks into an integrated check. Record active ownership in state and keep the result with the task. Revisit deferred work at its trigger. Capture a recurring process failure and check whether the remedy helps on comparable work. Use existing project systems when they already hold this information.
+
+The five guide hashes protect the copied framework. Project records are editable. When evidence is private or ignored by Git, preserve a useful sanitized result in the records and keep the original in authorized recoverable storage. For an existing project, see ADOPTION.md in the factory checkout.
+
 ## Validate
 
 ```powershell

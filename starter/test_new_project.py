@@ -54,6 +54,33 @@ class StarterTests(unittest.TestCase):
         self.assertTrue((p / "studio/core/EXECUTIVE.md").is_file())
         self.assertTrue((p / "studio/backlog.md").is_file())
 
+    def test_all_shipped_editions_are_intact(self):
+        for manifest in FRAMEWORK.parent.glob("*/manifest.json"):
+            with self.subTest(edition=manifest.parent.name):
+                info = json.loads(manifest.read_bytes())
+                self.assertEqual(info["framework_version"], manifest.parent.name)
+                self.assertEqual(set(info["sha256"]), set(CORE_FILES))
+                for name, digest in info["sha256"].items():
+                    self.assertEqual(hashlib.sha256(source_bytes(manifest.parent, name)).hexdigest(), digest)
+
+    def test_portable_entry_points_and_no_studio_deployment_instructions(self):
+        for kind in ("game", "software"):
+            with self.subTest(kind=kind):
+                project = create_project(self.root / kind, "Example", kind, False)
+                readme = (project / "README.md").read_text(encoding="utf-8")
+                self.assertIn(f"Studio-Core {EDITION}", readme)
+                studio = project / "studio"
+                records = {"vision.md", "decisions.md", "backlog.md", "state.md"}
+                self.assertEqual({f.name for f in studio.glob("*.md")}, records)
+                entry = (project / "AGENTS.md").read_text(encoding="utf-8")
+                for name in records:
+                    self.assertIn(f"](studio/{name})", entry)
+                for md in project.rglob("*.md"):
+                    text = md.read_text(encoding="utf-8")
+                    for marker in ("Apex Riviera", "Project Horizon", "Studio-Core-Scratch",
+                                   "benchmarks/", "{{FRAMEWORK_VERSION}}"):
+                        self.assertNotIn(marker, text, str(md))
+
     def test_existing_directory_and_file_unchanged(self):
         target = self.root / "existing"
         target.mkdir()

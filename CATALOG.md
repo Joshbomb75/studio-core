@@ -2,9 +2,9 @@
 
 This index separates common active guidance from source contributions, optional qualified tools, historical research, and staged observations. Do not assume a report applies outside its documented scope.
 
-## Canonical foundation
+## Current edition
 
-[0.1.3](framework/0.1.3/EXECUTIVE.md) - current edition. Refines the leadership charter to make beauty and craft core values and resourcefulness an execution method. Retains [0.1.2](framework/0.1.2/EXECUTIVE.md) durable conviction, regular adversarial design teams and outcome-driven time-bounded shifts, [0.1.1](framework/0.1.1/EXECUTIVE.md) cleanup, backlog custody, ongoing creativity and worker fallback, and [0.1.0](framework/0.1.0/EXECUTIVE.md). Earlier editions remain pinned. [New-project generator](starter/README.md) copies the current edition. [Current handoff](HANDOFF.md) and [prior rollout evidence](ROLLOUT-0.1.1.md) distinguish preparation from actual migration.
+[0.1.4](framework/0.1.4/EXECUTIVE.md) ships in the [starter](starter/README.md). See [adoption](ADOPTION.md) for changes and fallback, and [the handoff](HANDOFF.md) for active commitments.
 
 ## Reusable capabilities
 
@@ -31,7 +31,7 @@ This index separates common active guidance from source contributions, optional 
 
 ## Advisory research
 
-- [Evaluation principles](EVALUATION.md) describe the studio's learning goals and how to judge whether a change generalizes. The [evidence archive](benchmarks/README.md) is available for historical review and reproduction.
+- [Evaluation principles](EVALUATION.md) describe the studio's learning goals and how to judge whether a change generalizes. The [historical trials](https://github.com/Joshbomb75/studio-core/blob/0c93d1a6534da30cce917cc6cff1184f3bac52bf/benchmarks/README.md) and [design](https://github.com/Joshbomb75/studio-core/blob/0c93d1a6534da30cce917cc6cff1184f3bac52bf/research/STUDIO-CORE-BENCHMARKS.md) are frozen at `0c93d1a6534da30cce917cc6cff1184f3bac52bf`. Local replay uses the sibling `Studio-Core-Scratch/0c93d1a/` with its matching starter and private inputs. See the scratch README for recovery. Keep new experiments outside Core.
 - [Creative model routing — 21 December 2026](research/CREATIVE-MODEL-ROUTING-2026-12-21.md): public creative-writing and model guidance, the bounded studio trial, and proposed selective routing for creative exploration. Not a qualified creative-quality comparison or a new mandatory process.
 - [Model-agnostic routing feasibility - 21 December 2026](research/MODEL-AGNOSTIC-ROUTING-2026-12-21.md): documented Codex provider limits, optional external consultation route, qualification and boundaries. Research only; no provider enabled or paid trial performed.
 - [Verify delivery where users find it — 22 December 2026](research/DELIVERY-SURFACE-REVIEW-2026-12-22.md): independently checked public artifact, entry-point and evidence metadata; adverse cases distinguish exact targets, visible labels and semantic claims. Portable advisory for recovering partial delivery.
@@ -46,8 +46,8 @@ Inventory from the initial local audit. These items were observed in originating
 | Horizon | 04 Exact stop | Read-only staged review; [independent first-eligible transition challenge](research/TRANSITION-EVIDENCE-REVIEW-2026-12-22.md) passed within the pinned diagnostic's structural scope. Publication and project adoption remain pending. |
 | Horizon | 05 Mapped holds | Staged note screened read-only against the [published controls lesson](contributions/project-horizon/02-controls-and-evidence.md) and [Apex first-tick cases](contributions/apex-riviera/PLAYER-EVIDENCE-v1.4.0.md). Additional value is the competing mapped/override comparison; challenge it in eligible input work, with harness and physical-device evidence distinct. |
 | Horizon | 06 Render batches | Staged note screened read-only. Local timing and image-equivalence evidence warrants an ordinary scene-specific comparison; it does not isolate a universal cause. Hardware-aware independent reproduction is pending an eligible measurement window. |
-| Horizon | 07 Picture and play | Staged note screened read-only; [current creative guidance](framework/0.1.3/CREATIVE.md) already includes the best still, controllable view and action pairing. Assess the actual decision value during an Apex milestone when warranted. No additional process needed. |
+| Horizon | 07 Picture and play | Staged note screened read-only; [current creative guidance](framework/0.1.4/CREATIVE.md) already includes the best still, controllable view and action pairing. Assess the actual decision value during an Apex milestone when warranted. No additional process needed. |
 | Apex | Release skill | [Portable delivery/recovery review](research/DELIVERY-SURFACE-REVIEW-2026-12-22.md) completed against public evidence and independent adverse cases. Live adoption and artifact/runtime requalification remain pending. |
-| Apex + Horizon | Model efficiency | The Dec 21 audit observed 25/25 worker threads on Astra Extra High; the bounded model trial and in-shift pilot inform the initial Sol High fallback recommendation. The Dec 22 bounded metadata recheck found actual Sol usage in a recent Apex design session and continued Astra Extra High across the appointed Horizon cohort; see the [current handoff](HANDOFF.md). Default installation, comparable quality and allowance savings remain unknown. Preserve independent quality and escalation. |
+| Apex + Horizon | Model efficiency | See C-02 in the [current handoff](HANDOFF.md). Compare ordinary accepted results, rework and known costs before changing defaults. |
 
 Project-specific private implementation, reports, exact authority and operational state stay with their owners. No live cloud dispatcher or shared operational ledger is part of the catalog.

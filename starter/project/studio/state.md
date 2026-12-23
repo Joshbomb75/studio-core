@@ -1,12 +1,11 @@
 # Current state and recovery
 
-**Unstarted — recover Josh's actual appointment and authorized scope before work.**
+**Unstarted.** Recover the owner's actual appointment, scope, work window, permissions, resources and holds. Discovery is the first step only if authorized.
 
-- Current project direction and next permitted action: initial discovery if authorized.
-- Authoritative source, current candidate and accepted deliverable: not established.
-- Work window, capacity, model/effort and approvals: verify actual session/owner direction.
-- Open attempts, reserved resources, holds and outstanding independent review: verify before action; none recorded by the starter.
-- Known evidence and first failures: none yet collected.
-- Next decision and rollback/recovery route: establish vision and store the material decision; preserve the untouched starting point.
+- Next permitted outcome and [task](backlog.md) — P-001, subject to scope. Check relevant [promises](vision.md), [decisions](decisions.md) and triggered deferrals.
+- Authoritative source, exact base, candidate and last accepted artifact — none established.
+- Active attempts and resources — none recorded. For each active task identify owner, edit boundary, shared dependencies, attempt status and integrator. Reconcile uncertain ownership before redispatch.
+- Pending reviews and integration — none recorded. Identify reviewers, candidate, combined behavior to check and unresolved failures.
+- Evidence and recovery — retain first failures, verified results, blockers, next decision and rollback. Keep a useful result even when the raw evidence is private.
 
-Update at useful checkpoints or before handoff, with exact source and evidence links and honest unknowns. Keep the backlog and decision record authoritative for their respective purposes. A paused or expired window does not resume automatically.
+Refresh at meaningful checkpoints and before handoff. Link to the queue and decisions instead of copying their contents. Verify actual holds before acting. Missing entries do not establish permission. A paused or expired window stays closed.

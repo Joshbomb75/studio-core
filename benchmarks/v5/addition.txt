@@ -1,1 +1,0 @@
-For the riskiest interactions, calculate the exact expected result from the rules independently of the implementation. Keep executable assertions for what changes and what must stay unchanged, including the next action when timing matters. Check that a plausible wrong result would fail. Use existing tests and handoff space.

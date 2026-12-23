@@ -1,3 +1,0 @@
-## Executable evidence
-
-Keep the focused engine tests in tests.cjs portable. They must use Node's built-in strict assert and require('./play/game.js') with initial and step. Use only legal histories from initial to set up states. Also check rejected actions. Do not depend on implementation details, file contents, object identity, field order, helper exports, a specific test double or extra dependencies. Exit nonzero on assertion failures. The supervisor can replay this file on a different conforming implementation of the rules. Keep the suite within 5 seconds per run. Put any UI-specific tests in a separate file. Keep play/ self-contained in index.html and game.js. Preserve the incoming UI contract including displaying each state value as plain text via its matching ID.

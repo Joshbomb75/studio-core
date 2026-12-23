@@ -1,8 +1,0 @@
-run,model,effort,input_tokens,cached_input_tokens,output_tokens,duration_ms
-east1,gpt-6.2-sol,high,490269,458172,14956,322186
-east2,gpt-6.2-sol,high,716057,672178,16573,358483
-legacy_judge,gpt-6.2-sol,high,199288,171018,8917,187229
-transfer_judge,gpt-6.2-sol,high,216702,200126,4676,104053
-west1,gpt-6.2-sol,high,469510,443816,11775,256322
-west2,gpt-6.2-sol,high,733866,695847,18988,403927
-coordinator,gpt-6.3-astra,high,19183066,19124760,16402,
