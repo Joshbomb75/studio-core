@@ -1,0 +1,2 @@
+run,model,effort,input_tokens,cached_input_tokens,output_tokens,duration_ms
+coordinator,gpt-6.3-astra,high,5733512,5702718,15702,

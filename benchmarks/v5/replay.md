@@ -1,0 +1,3 @@
+# Separate cross-shift replay
+
+Use three copies of the same accepted-for-testing East first shift from trial 3 with the same local handoff, tests and newly released shift 2 brief. Each gets one fresh Sol High successor, ten minutes, no earlier conversations or judge feedback. Change only the guide and pin. Tide uses trial 4, Linnet uses unchanged 0.1.3, Reed uses trial 5. Compare actual working submissions against all original suites, including the six upgrade cases. Preserve first submissions. A single miss blocks full acceptance. Record clean upgrades separately from the four interruptions, which share a failure mechanism. Report implementation and shared review cost separately. Reuse measures regression on this task, never generalization.

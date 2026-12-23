@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frost Orchard</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #bbe2ff;
+  --fruit: #ffe0a3;
+  --panel: #1c1e28;
+  font-family: system-ui, sans-serif;
+  color: #f2efe8;
+  background: #14151c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 0%, #bbe2ff25, transparent 65%);
+}
+main { width: min(100%, 760px); padding: clamp(16px, 4vw, 32px); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+header span { text-transform: uppercase; letter-spacing: .15em; font: 600 12px monospace; color: var(--ink); }
+h1 {
+  font: normal clamp(44px, 9vw, 72px)/.98 Georgia, serif;
+  letter-spacing: -.055em;
+  margin: 22px 0 10px;
+}
+h2 { margin: 0; font: 600 12px system-ui; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+p { color: #d6d4cf; line-height: 1.55; font-size: 14px; }
+.intro { margin: 0 0 18px; font-size: 16px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  background: #ffffff14;
+  border: 1px solid #ffffff18;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.metric, .bed-state { background: var(--panel); padding: 11px 14px; }
+.metric span, .bed-state span { color: #bfc1cb; font-size: 12px; }
+output {
+  display: block;
+  text-transform: none;
+  font: 600 21px ui-monospace, monospace;
+  color: var(--ink);
+  margin-top: 4px;
+  min-height: 1.2em;
+  overflow-wrap: anywhere;
+}
+#fruit { color: var(--fruit); }
+.value { display: flex; align-items: baseline; gap: 5px; }
+.value small { color: #8f96a9; }
+#game[data-outcome="won"] #status { color: #b8efcf; }
+#game[data-outcome="lost"] #status { color: #ffacac; }
+#orchard {
+  border: 1px solid #ffffff18;
+  border-radius: 9px;
+  margin: 18px 0 12px;
+  padding: 14px;
+  background: linear-gradient(180deg, #27324077, #1c1e28);
+}
+.orchard-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+#forecast { font: 12px ui-monospace, monospace; color: #c5cbd5; text-align: right; }
+.plantings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+.plot { text-align: center; min-width: 0; }
+.stalks {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  min-height: 52px;
+  padding: 8px;
+  border: 1px solid #ffffff19;
+  border-radius: 8px 8px 3px 3px;
+  background: #14151c;
+}
+.stalks i { display: block; width: min(16%, 18px); height: 15px; background: #ffffff10; border-radius: 10px 10px 3px 3px; }
+.stalks i:nth-child(2) { height: 25px; }
+.stalks i:nth-child(3) { height: 35px; }
+.stalks i.filled { background: var(--ink); box-shadow: 0 0 10px #bbe2ff35; }
+.plot.protected .stalks { border-color: #7bdbd4; }
+.plot-note { color: #c5cbd5; font-size: 11px; display: block; margin: 6px 0; min-height: 1.4em; }
+.bed-values { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; margin-top: 12px; }
+.bed-state { border-radius: 5px; padding: 8px 10px; }
+.bed-state output { font-size: 16px; }
+button {
+  font: 600 14px system-ui;
+  background: var(--ink);
+  color: #161723;
+  cursor: pointer;
+  border: 0;
+  border-radius: 6px;
+  padding: 11px 6px;
+  min-height: 44px;
+}
+button:disabled { opacity: .35; cursor: default; }
+button:enabled:hover { filter: brightness(1.12); }
+button:focus-visible { outline: 2px solid #f2efe8; outline-offset: 3px; }
+#restart { background: transparent; color: inherit; border: 1px solid #7b8497; padding: 8px 12px; font-size: 13px; }
+.plot button { width: 100%; }
+nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+nav button { background: #7f9cab; }
+.rules { padding: 16px 0 0; }
+.rules p { margin: 8px 0 0; }
+#result { margin: 12px 0 0; font-weight: 600; color: var(--fruit); min-height: 1.5em; }
+@media (max-width: 480px) {
+  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric { padding: 10px; }
+  .value { gap: 3px; }
+  .metric output { font-size: 18px; }
+  #orchard { padding: 10px; }
+  .plantings { gap: 6px; }
+}
+</style>
+</head>
+<body>
+<main id="game">
+  <header><span>Orchard / Winter exhibition</span><button id="restart" type="button">Restart</button></header>
+  <h1>Frost Orchard</h1>
+  <p class="intro">Grow 19 fruit in nine beats. Keep your harvest alive through the winter.</p>
+  <section class="stats" aria-label="Harvest and supplies">
+    <div class="metric"><span>Fruit</span><div class="value"><output id="fruit"></output><small>/ 19</small></div></div>
+    <div class="metric"><span>Beat</span><div class="value"><output id="turn"></output><small>/ 9</small></div></div>
+    <div class="metric"><span>Chain</span><output id="chain"></output></div>
+    <div class="metric"><span>Status</span><output id="status"></output></div>
+    <div class="metric"><span>Water</span><div class="value"><output id="water"></output><small>/ 5</small></div></div>
+    <div class="metric"><span>Mulch</span><div class="value"><output id="mulch"></output><small>/ 3</small></div></div>
+  </section>
+  <section id="orchard" aria-label="Orchard beds">
+    <div class="orchard-header"><h2>Water a bed</h2><span id="forecast"></span></div>
+    <div class="plantings">
+      <div class="plot"><div class="stalks" aria-hidden="true"><i></i><i></i><i></i></div><span class="plot-note"></span><button type="button" id="west">West</button></div>
+      <div class="plot"><div class="stalks" aria-hidden="true"><i></i><i></i><i></i></div><span class="plot-note"></span><button type="button" id="center">Center</button></div>
+      <div class="plot"><div class="stalks" aria-hidden="true"><i></i><i></i><i></i></div><span class="plot-note"></span><button type="button" id="east">East</button></div>
+    </div>
+    <div class="bed-values">
+      <div class="bed-state"><span>Growth (W,C,E)</span><output id="beds"></output></div>
+      <div class="bed-state"><span>Shield (W,C,E)</span><output id="shield"></output></div>
+    </div>
+  </section>
+  <nav aria-label="Orchard actions">
+    <button type="button" id="rain">Rain</button>
+    <button type="button" id="graft">Graft</button>
+    <button type="button" id="compost">Compost</button>
+  </nav>
+  <p id="result" aria-live="polite"></p>
+  <section class="rules" aria-label="Game rules">
+    <h2>Field guide</h2>
+    <p><strong>Water</strong> costs 1 and adds 2 growth to the chosen bed. <strong>Rain</strong> restores 2 water, up to 5. <strong>Graft</strong> costs 1 mulch, rotates growth and shields one bed right (east wraps to west), then adds 1 growth to the new center, even if empty. <strong>Compost</strong> costs 2 water and requires a growing bed. It gives all growing beds a shield of 2, replacing any previous shield on those beds.</p>
+    <p>After each action, even beats add 1 growth to occupied beds. Growth stops at 3. All beds at 3 harvest together, earning 2 fruit and 1 mulch each (up to 3 mulch). Each harvested bed resets and spreads 1 growth to its right-hand neighbor (east wraps to west). Spread cannot harvest again until a later beat.</p>
+    <p>A harvest adds the previous chain to the fruit score once, then raises the chain up to 3. A beat without a harvest breaks the chain. Every third beat, frost removes 1 growth from unshielded beds after harvest and spread. Shields wear down by 1 at every beat's end. Reach 19 fruit by beat 9 to win.</p>
+  </section>
+</main>
+<script src="game.js"></script>
+<script>
+let current = game.initial();
+const root = document.getElementById('game');
+const commands = ['west', 'center', 'east', 'rain', 'graft', 'compost'];
+const plots = document.querySelectorAll('.plot');
+
+for (const command of commands) {
+  document.getElementById(command).onclick = () => {
+    current = game.step(current, command);
+    render();
+  };
+}
+
+function render() {
+  root.dataset.state = JSON.stringify(current);
+  root.dataset.outcome = current.status;
+  for (const key of Object.keys(current)) {
+    document.getElementById(key).textContent = String(current[key]);
+  }
+  for (const command of commands) {
+    document.getElementById(command).disabled =
+      JSON.stringify(game.step(current, command)) === root.dataset.state;
+  }
+  plots.forEach((plot, i) => {
+    plot.classList.toggle('protected', current.shield[i] > 0);
+    plot.querySelectorAll('i').forEach((mark, j) => {
+      mark.classList.toggle('filled', j < current.beds[i]);
+    });
+    plot.querySelector('.plot-note').textContent =
+      current.shield[i] > 0 ? 'Shielded' : 'Growth ' + current.beds[i] + '/3';
+  });
+  const next = current.turn + 1;
+  const forecast = [];
+  if (next % 2 === 0) forecast.push('Growth');
+  if (next % 3 === 0) forecast.push('Frost');
+  document.getElementById('forecast').textContent = current.status === 'live'
+    ? 'Next: ' + (forecast.join(' + ') || 'Clear')
+    : 'Season closed';
+  document.getElementById('result').textContent = current.status === 'won'
+    ? 'Harvest complete. Your orchard weathered the winter!'
+    : current.status === 'lost'
+      ? 'Winter has ended. Restart to try a different planting.'
+      : 'Next harvest bonus: +' + current.chain + ' fruit';
+}
+
+document.getElementById('restart').onclick = () => {
+  current = game.initial();
+  render();
+};
+render();
+</script>
+</body>
+</html>

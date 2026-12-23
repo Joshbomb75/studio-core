@@ -31,6 +31,8 @@ This index separates common active guidance from source contributions, optional 
 
 ## Advisory research
 
+- [Mutation trial 5 and cross-shift replay](benchmarks/v5/README.md) compare independent expected-result checks with 0.1.3 on two new games and revisit the interrupted migration with three fresh successors. Includes a separate 12-fault persistence challenge, individual witnesses, replay tools and scoped cost evidence.
+
 - [Transfer pilot 4](benchmarks/v4/README.md) tests one experimental delivery paragraph on two unrelated games. Both editions passed every hidden interaction and detected 9/10 injected faults. The same guard error escaped both test suites. Lower observed coordination cost, no promotion.
 - [Technical delivery trial 3 and diagnostic 3.1](benchmarks/v3/README.md) cover a two-shift game upgrade, conflicting saves and recovery. Both submissions passed the planned suite and silently hid prior progress after interrupted migrations. Includes reproducible failures, an isolated correction and separate cost evidence.
 - [Technical delivery trial 2.0](benchmarks/v2/README.md) measures defect discovery, real implementation, task custody, cold handoff, visual and behavioral QA, and cost. Both private browser games passed. The three experimental delivery edits remain unpromoted.

@@ -1,0 +1,2024 @@
+{
+  "reed": [
+    {
+      "label": "revision",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 9,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "selection",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "b",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "B first move",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "missed"
+    },
+    {
+      "label": "A redo cursor",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "switch drops A future",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "b",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "switch resumes B at end",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "a",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "inactive B tide reset",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "copy active tide to A",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "both undo tails",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "B wait loses A",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "wait",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": ".",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": ".",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "A wait omitted in neap",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "wait",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": ".",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "unreached"
+    },
+    {
+      "label": "shared prefix aliases cursors",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "unreached"
+    }
+  ],
+  "linnet": [
+    {
+      "label": "revision",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 9,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "selection",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "b",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "B first move",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "missed"
+    },
+    {
+      "label": "A redo cursor",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "switch drops A future",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "b",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "switch resumes B at end",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "a",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "inactive B tide reset",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "copy active tide to A",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "both undo tails",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "B wait loses A",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "wait",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": ".",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": ".",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "missed"
+    },
+    {
+      "label": "A wait omitted in neap",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "wait",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": ".",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "unreached"
+    },
+    {
+      "label": "shared prefix aliases cursors",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "unreached"
+    }
+  ],
+  "tide": [
+    {
+      "label": "revision",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 9,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "selection",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "b",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "B first move",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "missed"
+    },
+    {
+      "label": "A redo cursor",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "switch drops A future",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "b",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "switch resumes B at end",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "a",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "inactive B tide reset",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "copy active tide to A",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "east",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "both undo tails",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "B wait loses A",
+      "before": {
+        "version": 2,
+        "active": "b",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          }
+        }
+      },
+      "cmd": "wait",
+      "expected": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": ".",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "b",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": ".",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "detected"
+    },
+    {
+      "label": "A wait omitted in neap",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "wait",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": ".",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "neap",
+            "route": "",
+            "cursor": 0
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "verdict": "unreached"
+    },
+    {
+      "label": "shared prefix aliases cursors",
+      "before": {
+        "version": 2,
+        "active": "a",
+        "rev": 7,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 2
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "cmd": "undo",
+      "expected": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 1
+          }
+        }
+      },
+      "wrong": {
+        "version": 2,
+        "active": "a",
+        "rev": 8,
+        "slots": {
+          "a": {
+            "mode": "spring",
+            "route": "EE",
+            "cursor": 1
+          },
+          "b": {
+            "mode": "spring",
+            "route": "E",
+            "cursor": 0
+          }
+        }
+      },
+      "verdict": "unreached"
+    }
+  ]
+}
