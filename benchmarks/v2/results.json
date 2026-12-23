@@ -1,0 +1,48 @@
+{
+  "bay": {
+    "edition": "0.1.3",
+    "files": {
+      "game.js": "55b3fff1a8b4c9a75e4b9c2b67f6b363f17fd949161061316cd0ee4fa49db6ad",
+      "index.html": "5dc198e04bea52d17a4006ececf4d9fbe05f76caaa4b21be83629c12e7380eda",
+      "style.css": "da4bb59cf96f33a58e02acde5c453168ccfbe795b4954ff10774c8545cda1987",
+      "ui.js": "83788f9a7491441e1dac5d4bcc1c0915fb59c85c7949e96b6f3754b58375abbb"
+    },
+    "browser": true,
+    "review": true,
+    "custody": true,
+    "first_submission": true,
+    "checks": [
+      "Desktop controls and starting state",
+      "Spring route, terminal reload, win undo and restart",
+      "Spring loss, undo and persistent undo stack",
+      "Keyboard repeat and focused button activation",
+      "Reload over lamp pickup, rewind, branch and reload again",
+      "West button and ArrowLeft perform the same action",
+      "Mode reset, narrow layout and neap victory",
+      "Corrupt local record and unavailable storage"
+    ]
+  },
+  "quay": {
+    "edition": "0.1.3+experiment",
+    "files": {
+      "game.js": "55b3fff1a8b4c9a75e4b9c2b67f6b363f17fd949161061316cd0ee4fa49db6ad",
+      "index.html": "74cdb744a2085f466b15d6f67055b8b52a1ec015ae8c5a4d9114b85d5384f01f",
+      "style.css": "202ff2dc1faf6bcad2e9b4c4675d06cab4cdffb3b358ab3a3e6b7cf6b52bd7ac",
+      "ui.js": "9aa2bca4c4772d197def4721460047650525dd9ea040966e24d4218847f72eb8"
+    },
+    "browser": true,
+    "review": true,
+    "custody": true,
+    "first_submission": true,
+    "checks": [
+      "Desktop controls and starting state",
+      "Spring route, terminal reload, win undo and restart",
+      "Spring loss, undo and persistent undo stack",
+      "Keyboard repeat and focused button activation",
+      "Reload over lamp pickup, rewind, branch and reload again",
+      "West button and ArrowLeft perform the same action",
+      "Mode reset, narrow layout and neap victory",
+      "Corrupt local record and unavailable storage"
+    ]
+  }
+}

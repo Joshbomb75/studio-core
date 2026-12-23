@@ -31,6 +31,7 @@ This index separates common active guidance from source contributions, optional 
 
 ## Advisory research
 
+- [Technical delivery trial 2.0](benchmarks/v2/README.md) measures defect discovery, real implementation, task custody, cold handoff, visual and behavioral QA, and cost. Both private browser games passed. The three experimental delivery edits remain unpromoted.
 - [Studio-Core benchmark program](research/STUDIO-CORE-BENCHMARKS.md) and [first calibration](benchmarks/v1/README.md) cover process learning, three runnable game fixtures, paired decisions and blind evaluation of creative coherence. Experimental guidance stays in trial packets. See the calibration for observed ceiling effects and limits.
 - [Creative model routing — 21 December 2026](research/CREATIVE-MODEL-ROUTING-2026-12-21.md): public creative-writing and model guidance, the bounded studio trial, and proposed selective routing for creative exploration. Not a qualified creative-quality comparison or a new mandatory process.
 - [Model-agnostic routing feasibility - 21 December 2026](research/MODEL-AGNOSTIC-ROUTING-2026-12-21.md): documented Codex provider limits, optional external consultation route, qualification and boundaries. Research only; no provider enabled or paid trial performed.

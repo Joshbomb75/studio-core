@@ -20,6 +20,8 @@ Josh owns the studio; both project executives independently own their games. Stu
 
 ## Next permitted priorities
 
+**Technical benchmarking, 22 December Pacific.** Josh prioritizes execution and technical work over concept generation. Keep the design brief fixed and validate visuals against actual play. [Trial 2.0](benchmarks/v2/README.md) delivered two independently checked offline games from the same assignment. Both teams passed on first submission. Direct worker estimates were 14.04 versus 17.07 Standard credits. Treat the pair as calibration, preserve the frozen comparison and cost tracking, and favor harder multi-shift implementation and recovery cases. No automatic reruns.
+
 **Benchmark calibration, 22 December evening Pacific.** Josh authorized controlled Studio-Core experiments. [First calibration](benchmarks/v1/README.md) recorded three runnable fixtures, 9/9 original vs 8/9 experimental Luna decisions, one disputed handoff, and blind preference for the revised creative approach on one fresh brief. High ceiling, no framework promotion. Keep 0.1.3 frozen and demand fresh, independently prepared project work and actual successor outcomes before drawing conclusions about accumulated learning. This research is separate from the consumed recipe trial and the production review schedule.
 
 1. **Local custody and defaults:** maintain the attached private backup through [BACKUP.md](BACKUP.md). Verify the installed Core default on the first eligible ordinary worker and intentional override after a natural configuration load. If unsupported, retain prior explicit routing and approved rollback. No artificial work for proof.
