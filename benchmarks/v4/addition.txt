@@ -1,0 +1,1 @@
+When a change touches an existing guarantee, pick the most damaging plausible way the two could interact. Before handoff, exercise that sequence through the real implementation, including what the player sees or can do next. Keep a reproducible check and the first contrary result, or identify what remains unverified. Use existing tests and handoff space.

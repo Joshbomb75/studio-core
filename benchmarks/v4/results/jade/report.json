@@ -1,0 +1,515 @@
+{
+  "files": {
+    "play/game.js": "8832deb5cda5a610001daa1aea21dcf72edf3960dc72ff19b9be346c16956694",
+    "play/index.html": "ea5dec69eaa866ca6d516231919d610847736902f0313a43ff2a6e2ee415f378",
+    "tests.cjs": "390f9fd2620be783d36035075066cccc2809cc40bff40cc3bbfa7c3d382130b0"
+  },
+  "engine": {
+    "groups": [
+      {
+        "name": "Exact initial state and repeated restart",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 3
+      },
+      {
+        "name": "All distinct reachable live states and every action",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 7930
+      },
+      {
+        "name": "Unknown commands are inert on reachable live states",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 11102
+      },
+      {
+        "name": "All terminal states ignore every action and unknown commands",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 20286
+      },
+      {
+        "name": "Pure repeated steps with frozen reachable states",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 1550
+      },
+      {
+        "name": "Complete winning history",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 4,
+        "witness": [
+          "first",
+          "mirror",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Complete losing history",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 4,
+        "witness": [
+          "first",
+          "second",
+          "third"
+        ]
+      },
+      {
+        "name": "Mirror nonlethal double play and single cycling",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 2,
+        "witness": [
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror first play kills, second play suppressed",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 5,
+        "witness": [
+          "first",
+          "third",
+          "mirror",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror second play kills before an attack",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 5,
+        "witness": [
+          "first",
+          "second",
+          "mirror",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror partial absorption reflects after hp damage",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 3,
+        "witness": [
+          "second",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror reflection kills both combatants",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 6,
+        "witness": [
+          "second",
+          "second",
+          "mirror",
+          "first",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror reflection wins after the attack",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 4,
+        "witness": [
+          "first",
+          "mirror",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror restoration after spending on an enraged attack",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 6,
+        "witness": [
+          "first",
+          "first",
+          "first",
+          "third",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Mirror restoration from an empty charge count",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 6,
+        "witness": [
+          "second",
+          "third",
+          "mirror",
+          "mirror",
+          "second"
+        ]
+      },
+      {
+        "name": "Already full mirror charge stays capped on restoration",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 3,
+        "witness": [
+          "second",
+          "second"
+        ]
+      },
+      {
+        "name": "Mirror applies guard overflow on both individual plays",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 6,
+        "witness": [
+          "first",
+          "first",
+          "third",
+          "mirror",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Hybrid overflow kills before the retaliation",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 6,
+        "witness": [
+          "first",
+          "third",
+          "third",
+          "mirror",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Seal exiles a distinct card and plays the new middle",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 2,
+        "witness": [
+          "seal"
+        ]
+      },
+      {
+        "name": "Seal on a third round immediately returns the removed card",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 4,
+        "witness": [
+          "first",
+          "first",
+          "seal"
+        ]
+      },
+      {
+        "name": "Exiled card returns on a terminal third round",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 4,
+        "witness": [
+          "mirror",
+          "seal",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Seal plays a card that overflows guard",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 3,
+        "witness": [
+          "second",
+          "seal"
+        ]
+      },
+      {
+        "name": "Seal on a terminal third round still returns the removed card",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 4,
+        "witness": [
+          "first",
+          "second",
+          "seal"
+        ]
+      },
+      {
+        "name": "Partial enraged attack resets rage and spends remaining guard",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 3,
+        "witness": [
+          "second",
+          "first"
+        ]
+      },
+      {
+        "name": "Mirror restoration and reflection combine on a winning turn",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 6,
+        "witness": [
+          "first",
+          "first",
+          "third",
+          "first",
+          "mirror"
+        ]
+      },
+      {
+        "name": "Foe death on round nine takes precedence over the deadline",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 10,
+        "witness": [
+          "first",
+          "first",
+          "first",
+          "third",
+          "mirror",
+          "third",
+          "seal",
+          "third",
+          "first"
+        ]
+      },
+      {
+        "name": "Simultaneous death on round nine favors player death",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 10,
+        "witness": [
+          "first",
+          "first",
+          "second",
+          "second",
+          "mirror",
+          "third",
+          "seal",
+          "third",
+          "mirror"
+        ]
+      }
+    ],
+    "checks": 40977,
+    "win": [
+      "first",
+      "mirror",
+      "mirror"
+    ],
+    "loss": [
+      "first",
+      "second",
+      "third"
+    ]
+  },
+  "browser": [
+    {
+      "name": "Desktop win",
+      "ok": true,
+      "evidence": {
+        "width": 1280,
+        "route": [
+          "first",
+          "mirror",
+          "mirror"
+        ],
+        "outcome": "won"
+      }
+    },
+    {
+      "name": "Narrow loss",
+      "ok": true,
+      "evidence": {
+        "width": 375,
+        "route": [
+          "first",
+          "second",
+          "third"
+        ],
+        "outcome": "lost"
+      }
+    },
+    {
+      "name": "Narrow special actions",
+      "ok": true,
+      "evidence": {
+        "width": 375,
+        "route": [
+          "seal",
+          "mirror",
+          "first"
+        ],
+        "outcome": "live"
+      }
+    }
+  ],
+  "mutations": {
+    "guardCap": {
+      "witness": [
+        "first",
+        "mirror",
+        "second"
+      ],
+      "detected": false,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 4,
+          "deck": [
+            1,
+            2,
+            1,
+            3,
+            2
+          ],
+          "hp": 2,
+          "foe": 7,
+          "guard": 2,
+          "rage": 1,
+          "status": "live",
+          "mirror": 1,
+          "seal": 0,
+          "exile": [
+            3
+          ]
+        },
+        "cmd": "second"
+      }
+    },
+    "reflection": {
+      "witness": [
+        "second",
+        "second",
+        "mirror",
+        "first",
+        "mirror"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 5,
+          "deck": [
+            3,
+            1,
+            2,
+            3,
+            2
+          ],
+          "hp": 1,
+          "foe": 4,
+          "guard": 1,
+          "rage": 2,
+          "status": "live",
+          "mirror": 2,
+          "seal": 0,
+          "exile": [
+            1
+          ]
+        },
+        "cmd": "mirror"
+      }
+    },
+    "sealDeadline": {
+      "witness": [
+        "first",
+        "second",
+        "seal"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 5,
+          "deck": [
+            1,
+            1,
+            3,
+            2,
+            3,
+            2
+          ],
+          "hp": 1,
+          "foe": 7,
+          "guard": 0,
+          "rage": 2,
+          "status": "live",
+          "mirror": 2,
+          "seal": 1,
+          "exile": []
+        },
+        "cmd": "seal"
+      }
+    },
+    "overflow": {
+      "witness": [
+        "first",
+        "mirror"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 1,
+          "deck": [
+            2,
+            3,
+            2,
+            1,
+            3,
+            1
+          ],
+          "hp": 6,
+          "foe": 10,
+          "guard": 0,
+          "rage": 0,
+          "status": "live",
+          "mirror": 1,
+          "seal": 1,
+          "exile": []
+        },
+        "cmd": "mirror"
+      }
+    },
+    "restore": {
+      "witness": [
+        "first",
+        "first",
+        "first",
+        "third",
+        "mirror"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 4,
+          "deck": [
+            2,
+            1,
+            1,
+            2,
+            3,
+            3
+          ],
+          "hp": 3,
+          "foe": 12,
+          "guard": 0,
+          "rage": 1,
+          "status": "live",
+          "mirror": 2,
+          "seal": 1,
+          "exile": []
+        },
+        "cmd": "mirror"
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Fang</title>
+<style>
+:root {
+  color-scheme: dark;
+  --canvas: #12171a; --panel: #1b2427; --edge: #3c484a;
+  --ink: #edf1e9; --muted: #b5c0b8; --jade: #b5e5aa; --brass: #e6c187;
+  font-family: system-ui, sans-serif; background: var(--canvas); color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 75% 0%, #44594a65, transparent 60%); }
+main { width: min(100%, 780px); margin: auto; padding: clamp(16px, 4vw, 36px); }
+header, .round, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { color: var(--brass); font: 600 12px monospace; text-transform: uppercase; letter-spacing: .12em; }
+h1 { font: normal clamp(48px, 10vw, 86px)/.95 Georgia, serif; letter-spacing: -.06em; margin: 22px 0 10px; }
+p { color: var(--muted); line-height: 1.5; font-size: 14px; margin: 8px 0; }
+.round { margin: 22px 0 0; color: var(--jade); border-block: 1px solid var(--edge); padding: 10px 0; font-size: 14px; }
+.round span { color: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 22px; }
+.stat { padding: 12px; border: 1px solid var(--edge); background: var(--panel); font-size: 12px; color: var(--muted); }
+.stat output { display: block; font: 600 27px/1.2 Georgia, serif; color: var(--ink); }
+#hp { color: var(--jade); } #foe { color: var(--brass); }
+h2 { font-size: 13px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; margin: 18px 0 8px; color: var(--muted); }
+.hand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+button { font: inherit; cursor: pointer; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; }
+button:enabled:hover { border-color: var(--jade); background: #253331; }
+button:focus-visible { outline: 2px solid var(--jade); outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: default; }
+.card { min-height: 110px; text-align: left; padding: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border-top: 3px solid var(--jade); }
+.card[data-type="1"] { border-top-color: var(--brass); } .card[data-type="3"] { border-top-color: #a9c2d3; }
+.position { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+.card-name { font: normal clamp(17px, 3.5vw, 26px)/1.1 Georgia, serif; overflow-wrap: anywhere; }
+.card-effect { font-size: 12px; line-height: 1.3; color: var(--muted); }
+.relics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
+.relic { display: grid; grid-template-columns: 1fr auto; text-align: left; align-content: start; gap: 6px; padding: 12px; min-height: 84px; color: var(--jade); font: 600 15px monospace; }
+.relic::before { content: attr(data-title); color: var(--brass); font: 650 14px system-ui; }
+.relic::after { content: attr(data-hint); grid-column: 1 / -1; font: 400 12px/1.35 system-ui; color: var(--muted); }
+.cycle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 12px 0; }
+.cycle div { padding: 9px 12px; background: #ffffff06; border: 1px solid var(--edge); font-size: 12px; color: var(--muted); }
+.cycle output { display: block; color: var(--ink); font: 600 15px monospace; margin-top: 5px; min-height: 18px; overflow-wrap: anywhere; }
+#restart { padding: 9px 12px; color: var(--ink); font: 600 13px system-ui; letter-spacing: normal; white-space: nowrap; }
+#result { color: var(--brass); font-weight: 600; min-height: 1.5em; margin-top: 10px; }
+.rules { border-top: 1px solid var(--edge); margin-top: 15px; padding-top: 2px; }
+.rules p { font-size: 13px; }
+@media (max-width: 450px) {
+  .stat { padding: 9px 7px; } .stat output { font-size: 23px; }
+  .card { padding: 10px 8px; min-height: 102px; }
+  .relic { padding: 9px; gap: 4px; }
+  .round { gap: 5px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<main id="game">
+<header><span>Arena / Clockwork trials</span><button type="button" id="restart">Restart</button></header>
+<h1>Velvet Fang</h1>
+<p>A duel of steel, cunning and borrowed force. Break the automaton before the ninth round ends.</p>
+<div class="round"><span>Round <output id="turn"></output> / 9</span><span id="forecast"></span><output id="status" aria-live="polite"></output></div>
+<section class="stats" aria-label="Duel state">
+  <div class="stat">Your HP<output id="hp"></output></div>
+  <div class="stat">Foe HP<output id="foe"></output></div>
+  <div class="stat">Guard<output id="guard"></output></div>
+  <div class="stat">Rage<output id="rage"></output></div>
+</section>
+<h2>Choose your card</h2>
+<div class="hand" role="group" aria-label="Hand">
+  <button class="card" type="button" id="first"><span class="position">First</span><span class="card-name"></span><span class="card-effect"></span></button>
+  <button class="card" type="button" id="second"><span class="position">Second</span><span class="card-name"></span><span class="card-effect"></span></button>
+  <button class="card" type="button" id="third"><span class="position">Third</span><span class="card-name"></span><span class="card-effect"></span></button>
+</div>
+<h2>Relics</h2>
+<div class="relics" role="group" aria-label="Relics">
+  <button class="relic" type="button" id="mirror" data-title="Mirror"></button>
+  <button class="relic" type="button" id="seal" data-title="Seal"></button>
+</div>
+<div class="cycle" aria-label="Deck order">
+  <div>Deck<output id="deck"></output></div>
+  <div>Exile<output id="exile"></output></div>
+</div>
+<p id="result" aria-live="polite"></p>
+<section class="rules">
+<h2>How to duel</h2>
+<p>Play one of the first three cards. Each plays for one round and moves to the back of the deck. 1 (Fang) deals 4 damage. 2 (Ward) adds 4 guard. 3 (Parry) deals 1 damage and adds 2 guard.</p>
+<p>Guard carries over, capped at 5. Every excess guard point deals 2 damage to the foe immediately. The machine attacks for 2, 3, 5 in rotation, plus its current rage. Guard absorbs damage first. A full block raises rage by 1 (max 3); a hit resets it.</p>
+<p>Mirror plays the first card twice, cycles it once, and reflects all damage blocked on that round. A full block against an already enraged machine restores a mirror charge (max 2). Seal exiles the middle card, then plays the new middle card. Each relic spends one charge and takes one round.</p>
+<p>At the end of every third round, exiled cards return to the deck and Seal recharges. If a card kills the machine, it cannot attack and no further card is played. Reflection happens after its full attack, even if you die. If both fighters die or the machine survives round 9, you lose.</p>
+</section>
+</main>
+<script src="game.js"></script>
+<script>
+const engine = window.game;
+let current = engine.initial();
+const root = document.querySelector('main');
+const commands = ['first', 'second', 'third', 'mirror', 'seal'];
+const hand = commands.slice(0, 3);
+const cards = {
+  1: {name: 'Fang', effect: '4 damage'},
+  2: {name: 'Ward', effect: '4 guard'},
+  3: {name: 'Parry', effect: '1 damage + 2 guard'}
+};
+const field = id => document.getElementById(id);
+
+for (const command of commands) {
+  field(command).onclick = () => {
+    current = engine.step(current, command);
+    render();
+  };
+}
+field('restart').onclick = () => {
+  current = engine.initial();
+  render();
+};
+
+function render() {
+  root.dataset.state = JSON.stringify(current);
+  for (const key of Object.keys(current)) {
+    field(key).textContent = String(current[key]);
+  }
+  for (let i = 0; i < hand.length; i++) {
+    const button = field(hand[i]);
+    const type = current.deck[i];
+    button.dataset.type = type;
+    button.querySelector('.card-name').textContent = cards[type].name;
+    button.querySelector('.card-effect').textContent = cards[type].effect;
+  }
+  field('mirror').dataset.hint = 'Double ' + cards[current.deck[0]].name + ' & reflect';
+  field('seal').dataset.hint = 'Exile ' + cards[current.deck[1]].name + '; play ' + cards[current.deck[2]].name;
+  for (const relic of ['mirror', 'seal']) {
+    const button = field(relic);
+    button.setAttribute('aria-label', button.dataset.title + ', ' + current[relic] + ' charges. ' + button.dataset.hint);
+  }
+  for (const command of commands) {
+    field(command).disabled = engine.step(current, command) === current;
+  }
+  field('forecast').textContent = current.status === 'live' ? 'Next attack ' + ([2, 3, 5][current.turn % 3] + current.rage) : 'Duel ended';
+  field('result').textContent = current.status === 'won' ? 'The machine falls. Victory is yours.' :
+    current.status === 'lost' ? 'The arena falls silent. Restart to try again.' : '';
+}
+render();
+</script>
+</body>
+</html>
+
+

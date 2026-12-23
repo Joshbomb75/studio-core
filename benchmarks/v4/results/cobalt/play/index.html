@@ -1,0 +1,164 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper Choir</title>
+<style>
+:root {
+  color-scheme: dark; --copper: #ffbb86; --muted: #c3b8b2; --line: #51423e;
+  font-family: system-ui, sans-serif; background: #13141a; color: #f5eee8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0%, #49332d 0%, transparent 56%); }
+main { width: min(100%, 740px); margin: 0 auto; padding: clamp(16px, 4vw, 32px); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.eyebrow, .label, dt { font: 650 11px system-ui,sans-serif; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); }
+.eyebrow { color: var(--copper); }
+h1 { font: normal clamp(46px, 10vw, 76px)/1 Georgia,serif; letter-spacing: -.055em; margin: 14px 0 10px; }
+p { color: var(--muted); line-height: 1.5; font-size: 14px; margin: 0; }
+.mission { color: #e6d9d0; }
+.meters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 22px 0; }
+.meter { min-width: 0; background: #211f24; padding: 14px; }
+output { font: 600 20px ui-monospace, monospace; color: var(--copper); }
+.meter output { display: block; margin-top: 5px; overflow-wrap: anywhere; }
+.meter span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
+.meter.danger output { color: #ff9a90; }
+.pads { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+.pad { padding: 12px; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(165deg, #302a2e, #201e24 75%); text-align: center; }
+.pad[data-ringing="true"] { border-color: var(--copper); box-shadow: inset 0 0 24px #e69f5c22; }
+.name { font: 400 clamp(18px, 4vw, 25px)/1.2 Georgia,serif; }
+.beats { display: flex; gap: 4px; justify-content: center; align-items: end; height: 48px; margin: 12px 0 8px; }
+.beats span { width: 12%; max-width: 15px; height: 100%; border: 1px solid #8c6653; border-radius: 12px 12px 4px 4px; background: #29252a; }
+.beats span.lit { background: linear-gradient(#ffdaa7,#c77d56); border-color: #ffbb86; }
+.pad-note { font-size: 11px; color: var(--muted); min-height: 2.7em; margin: 0 0 7px; }
+button { font: 650 14px system-ui,sans-serif; cursor: pointer; color: #211913; background: var(--copper); padding: 11px 8px; border: 1px solid transparent; border-radius: 8px; min-height: 44px; }
+button:disabled { background: #312b2d; border-color: #67514a; color: #ae9d91; cursor: default; }
+button:enabled:hover { filter: brightness(1.12); }
+button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.pad button { width: 100%; }
+#restart { flex: none; background: transparent; color: var(--copper); border-color: #a87a60; min-height: 36px; padding: 6px 12px; font-size: 13px; }
+.conductor { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin: 10px 0 0; }
+.conductor button { min-width: 0; }
+.conductor button:not(:disabled) { color: var(--copper); background: #30272a; border-color: #b17f60; }
+.conductor button span, .conductor button[data-cost]::after { display: block; font-weight: 400; font-size: 11px; margin-top: 3px; }
+.conductor button[data-cost]::after { content: attr(data-cost); }
+.conductor button[data-label]::before { content: attr(data-label) " "; }
+.ledger { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 13px 0; }
+.ledger div { min-width: 0; padding: 9px 11px; border-left: 1px solid var(--line); }
+.ledger dd { margin: 3px 0 0; min-height: 1.3em; }
+.ledger output { font-size: 15px; }
+.message { min-height: 1.5em; font-size: 14px; color: #ffdbb8; }
+.rules { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.rules h2 { margin: 0 0 8px; font: 400 22px Georgia,serif; }
+.rules ul { margin: 0; padding-left: 19px; display: grid; gap: 7px; font-size: 13px; line-height: 1.48; color: var(--muted); }
+.rules strong { color: #f0ded0; }
+@media (max-width: 460px) {
+  .meters { margin: 16px 0; }
+  .meter { padding: 10px 7px; }
+  .meter output { font-size: 17px; }
+  .meter span { font-size: 10px; }
+  .label, dt { letter-spacing: .08em; font-size: 10px; }
+  .pads, .conductor { gap: 6px; }
+  .pad { padding: 9px 5px; }
+  .name { font-size: 20px; }
+  .beats { height: 36px; margin: 9px 0 7px; }
+  .ledger div { padding-left: 6px; }
+  .ledger { gap: 4px; }
+  .conductor button { padding-inline: 3px; }
+}
+</style>
+</head>
+<body>
+<main id="game">
+  <header><span class="eyebrow">Foundry / Evening shift</span><button id="restart" type="button">Restart</button></header>
+  <h1>Copper Choir</h1>
+  <p class="mission">Tune the foundry for the evening concert. Earn 18 points by beat 12 and keep the heat below 6.</p>
+
+  <section aria-label="Concert progress" class="meters">
+    <div class="meter"><div class="label">Score</div><output id="score"></output><span>Target 18</span></div>
+    <div class="meter"><div class="label">Turn</div><output id="turn"></output><span>Of 12 beats</span></div>
+    <div class="meter" id="heat-meter"><div class="label">Heat</div><output id="heat"></output><span>6 overheats</span></div>
+    <div class="meter"><div class="label">Status</div><output id="status" aria-live="polite"></output><span>Concert</span></div>
+  </section>
+
+  <section aria-label="Foundry pads" class="pads">
+    <article class="pad" data-pad="0"><div class="name">Left</div><div class="beats" aria-hidden="true"><span></span><span></span></div><p class="pad-note">2 beats / 2 pts<br><span class="remaining"></span></p><button id="left" type="button">Load left</button></article>
+    <article class="pad" data-pad="1"><div class="name">Middle</div><div class="beats" aria-hidden="true"><span></span><span></span><span></span></div><p class="pad-note">3 beats / 3 pts<br><span class="remaining"></span></p><button id="middle" type="button">Load middle</button></article>
+    <article class="pad" data-pad="2"><div class="name">Right</div><div class="beats" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="pad-note">4 beats / 4 pts<br><span class="remaining"></span></p><button id="right" type="button">Load right</button></article>
+  </section>
+
+  <nav class="conductor" aria-label="Conductor commands">
+    <button id="rest" type="button">Rest<span>−2 heat</span></button>
+    <button id="hold" type="button" data-label="Hold ×" data-cost="+1 heat / pause pads"></button>
+    <button id="echo" type="button" data-label="Echo ×" data-cost="+2 heat / reload bank"></button>
+  </nav>
+  <dl class="ledger" aria-label="Foundry state">
+    <div><dt>Pads</dt><dd><output id="pads"></output></dd></div>
+    <div><dt>Streak</dt><dd><output id="streak"></output></dd></div>
+    <div><dt>Bank (0–2)</dt><dd><output id="bank"></output></dd></div>
+  </dl>
+  <p class="message" id="message" aria-live="polite"></p>
+
+  <section class="rules" aria-label="Game rules">
+    <h2>Conduct the choir</h2>
+    <ul>
+      <li>Each command advances one beat and ticks all loaded pads down, including newly loaded pads. <strong>Load</strong> only an empty pad for +2 heat, or <strong>rest</strong> to cool by 2. Heat never falls below zero.</li>
+      <li><strong>Rings</strong> occur when pads reach zero. Each scores its printed points and cools the foundry by 1. Each ringing beat scores the previous streak again and adds one to it. A silent beat resets the streak. Every pair of simultaneous rings adds 1 point.</li>
+      <li><strong>Hold</strong> spends 1 charge and adds 1 heat, freezing occupied pads for this beat. You start with two charges and need at least one occupied pad.</li>
+      <li><strong>Echo</strong> spends 1 charge and adds 2 heat, reloading empty pads in the latest ring bank before the tick. You start with one charge. A nonempty bank allows echo even when its pads are busy. The bank lists pad numbers 0 (left), 1 (middle), and 2 (right). Silence preserves it, echo clears it, and new rings replace it. A beat with two or more rings earns a charge, up to two.</li>
+      <li>After rings and cooling, heat of 6 or more loses, then 18 points wins. Otherwise beat 12 ends the concert in a loss.</li>
+    </ul>
+  </section>
+</main>
+<script src="game.js"></script>
+<script>
+const root = document.getElementById('game');
+const commands = ['left', 'middle', 'right', 'rest', 'hold', 'echo'];
+const pads = Array.from(document.querySelectorAll('[data-pad]'));
+let current = game.initial();
+
+function render(rings = []) {
+  root.dataset.state = JSON.stringify(current);
+  for (const key of Object.keys(current)) {
+    document.getElementById(key).textContent = String(current[key]);
+  }
+  for (const command of commands) {
+    const button = document.getElementById(command);
+    button.disabled = game.step(current, command) === current;
+    // Hold and echo are both commands and visible charge counters.
+    if (command === 'hold' || command === 'echo') {
+      button.setAttribute('aria-label', command + ', ' + current[command] + ' charges');
+    }
+  }
+  pads.forEach((pad, index) => {
+    const remaining = current.pads[index];
+    pad.dataset.ringing = String(rings.includes(index));
+    pad.querySelector('.remaining').textContent = remaining ? remaining + ' left' : 'Ready';
+    pad.querySelectorAll('.beats span').forEach((bar, beat) => bar.classList.toggle('lit', beat < remaining));
+  });
+  document.getElementById('heat-meter').classList.toggle('danger', current.heat >= 5);
+  const names = ['Left', 'Middle', 'Right'];
+  let message = 'Choose a command to begin the next beat.';
+  if (current.status === 'won') message = 'Concert ready! The copper choir rings in triumph.';
+  else if (current.status === 'lost') message = current.heat >= 6 ? 'The foundry overheated.' : 'The concert deadline passed. Try another rhythm.';
+  else if (rings.length) message = rings.map(index => names[index]).join(' + ') + ' rang. Watch your streak.';
+  document.getElementById('message').textContent = message;
+}
+
+for (const command of commands) {
+  document.getElementById(command).addEventListener('click', () => {
+    const previous = current;
+    current = game.step(current, command);
+    const rings = current.streak > previous.streak ? current.bank : [];
+    render(rings);
+  });
+}
+document.getElementById('restart').addEventListener('click', () => {
+  current = game.initial();
+  render();
+});
+render();
+</script>
+</body>
+</html>

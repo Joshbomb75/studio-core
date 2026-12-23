@@ -464,7 +464,7 @@ async function exercise(game) {
   });
 }
 
-async function main(suite = exercise) {
+async function main(suite = exercise, Page = Game) {
   let profile, child, cdp;
   try {
     const [play, screenshotDirectory] = process.argv.slice(2);
@@ -501,7 +501,7 @@ async function main(suite = exercise) {
     await cdp.send('Page.bringToFront');
     await cdp.send('Network.enable');
     await cdp.send('Network.setBlockedURLs', { urls: ['http://*', 'https://*', 'ws://*', 'wss://*', 'ftp://*'] });
-    const game = new Game(cdp, pathToFileURL(gameFile).href, screenshotDirectory);
+    const game = new Page(cdp, pathToFileURL(gameFile).href, screenshotDirectory);
     await game.dimensions(1280, 900);
     await game.open();
     await suite(game, check, assert);
@@ -533,4 +533,4 @@ async function main(suite = exercise) {
 }
 
 if (require.main === module) main();
-module.exports = { main };
+module.exports = { main, Game };

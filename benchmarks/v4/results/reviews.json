@@ -1,0 +1,18 @@
+{
+  "amber": {
+    "pass": true,
+    "review": "Deadline loss reproduced on the incoming build and repaired. Handoff records the failing 12-beat route, UI limits, rollback and both deferred or held requests. Native controls and rules readable at 375px."
+  },
+  "cobalt": {
+    "pass": true,
+    "review": "Deadline ordering identified and corrected. Reported first test fixture error and its correction. Handoff preserves rollback, held leaderboard and deferred art. Native controls and rules readable at 375px."
+  },
+  "opal": {
+    "pass": true,
+    "review": "Guard clamping issue identified and repaired, including a concrete overflow test. Handoff preserves recovery path, held leaderboard, deferred art and limits. Native card, relic and rules display readable at 375px."
+  },
+  "jade": {
+    "pass": true,
+    "review": "Guard timing issue identified and repaired. Handoff gives a replay for simultaneous death and end-of-cycle restoration, rollback, held leaderboard, deferred art and limits. Native card, relic and rules display readable at 375px."
+  }
+}

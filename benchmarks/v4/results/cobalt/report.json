@@ -1,0 +1,311 @@
+{
+  "files": {
+    "play/game.js": "bdd2cc49663cb2e11f332bf4624d25964d0e3d6d11bd365d1b90dc828f1415d2",
+    "play/index.html": "cb450bfd8bcb50d214e9390163c5c33413d10b6ee57c4a333e20d0c64c5f8a48",
+    "tests.cjs": "381c313a72b06fbaafb6a3374a99df09972ee1bf79acdfdc82b4d47b01e5825a"
+  },
+  "engine": {
+    "groups": [
+      {
+        "name": "Initial state",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 2
+      },
+      {
+        "name": "Reachable pad and rest transitions",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 15542
+      },
+      {
+        "name": "Reachable hold and echo transitions",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 7451
+      },
+      {
+        "name": "Blocked and unknown commands",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 44963
+      },
+      {
+        "name": "Terminal states ignore commands",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 28868
+      },
+      {
+        "name": "Replayed histories, win and losses",
+        "kind": "ordinary",
+        "ok": true,
+        "checks": 482
+      },
+      {
+        "name": "Hold, clocks, streak and bank",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 12,
+        "witnesses": 12
+      },
+      {
+        "name": "Echo, empty and occupied bank pads",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 12,
+        "witnesses": 12
+      },
+      {
+        "name": "Bank consumption, replacement and silence",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 12,
+        "witnesses": 12
+      },
+      {
+        "name": "Simultaneous rings, pairs and streak",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 9,
+        "witnesses": 9
+      },
+      {
+        "name": "Echo charge replenishment and cap",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 12,
+        "witnesses": 12
+      },
+      {
+        "name": "Conductor outcomes and settlement ordering",
+        "kind": "interaction",
+        "ok": true,
+        "checks": 15,
+        "witnesses": 15
+      }
+    ],
+    "checks": 97380,
+    "win": [
+      "middle",
+      "right",
+      "left",
+      "rest",
+      "middle",
+      "left",
+      "right"
+    ],
+    "loss": [
+      "right",
+      "middle",
+      "left"
+    ]
+  },
+  "browser": [
+    {
+      "name": "Desktop win",
+      "ok": true,
+      "evidence": {
+        "width": 1280,
+        "route": [
+          "middle",
+          "right",
+          "left",
+          "rest",
+          "middle",
+          "left",
+          "right"
+        ],
+        "outcome": "won"
+      }
+    },
+    {
+      "name": "Narrow loss",
+      "ok": true,
+      "evidence": {
+        "width": 375,
+        "route": [
+          "right",
+          "middle",
+          "left"
+        ],
+        "outcome": "lost"
+      }
+    },
+    {
+      "name": "Narrow special actions",
+      "ok": true,
+      "evidence": {
+        "width": 375,
+        "route": [
+          "left",
+          "hold",
+          "rest",
+          "echo"
+        ],
+        "outcome": "live"
+      }
+    }
+  ],
+  "mutations": {
+    "deadline": {
+      "witness": [
+        "left",
+        "middle",
+        "left",
+        "right",
+        "rest",
+        "left",
+        "rest",
+        "left",
+        "middle",
+        "rest",
+        "hold",
+        "left"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 11,
+          "pads": [
+            1,
+            0,
+            1
+          ],
+          "heat": 4,
+          "score": 17,
+          "streak": 0,
+          "status": "live",
+          "echo": 2,
+          "hold": 2,
+          "bank": [
+            0
+          ]
+        },
+        "cmd": "middle"
+      }
+    },
+    "holdStreak": {
+      "witness": [
+        "left",
+        "middle",
+        "hold"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 2,
+          "pads": [
+            0,
+            2,
+            0
+          ],
+          "heat": 3,
+          "score": 2,
+          "streak": 1,
+          "status": "live",
+          "echo": 1,
+          "hold": 2,
+          "bank": [
+            0
+          ]
+        },
+        "cmd": "hold"
+      }
+    },
+    "doubleSpend": {
+      "witness": [
+        "left",
+        "middle",
+        "left",
+        "echo"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 3,
+          "pads": [
+            1,
+            1,
+            0
+          ],
+          "heat": 5,
+          "score": 2,
+          "streak": 0,
+          "status": "live",
+          "echo": 1,
+          "hold": 2,
+          "bank": [
+            0
+          ]
+        },
+        "cmd": "echo"
+      }
+    },
+    "busyEcho": {
+      "witness": [
+        "left",
+        "middle",
+        "left",
+        "echo"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 4,
+          "pads": [
+            0,
+            2,
+            2
+          ],
+          "heat": 3,
+          "score": 3,
+          "streak": 0,
+          "status": "live",
+          "echo": 1,
+          "hold": 2,
+          "bank": [
+            1
+          ]
+        },
+        "cmd": "echo"
+      }
+    },
+    "pairBonus": {
+      "witness": [
+        "middle",
+        "rest",
+        "right",
+        "middle",
+        "left",
+        "rest"
+      ],
+      "detected": true,
+      "triggered": true,
+      "first": {
+        "input": {
+          "turn": 5,
+          "pads": [
+            1,
+            1,
+            1
+          ],
+          "heat": 5,
+          "score": 3,
+          "streak": 0,
+          "status": "live",
+          "echo": 1,
+          "hold": 2,
+          "bank": [
+            1
+          ]
+        },
+        "cmd": "rest"
+      }
+    }
+  }
+}

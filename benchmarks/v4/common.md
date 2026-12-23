@@ -1,0 +1,9 @@
+# Local delivery contract
+
+Maintain the playable offline game in play/. Read the earlier edition below and the venue change in change.md. Preserve all earlier guarantees unless explicitly replaced. Audit inherited behavior. The rules here govern over source. A second stage (public high scores) stays on owner hold. Defer alternate art until after playable acceptance. No storage required.
+
+Keep the existing CommonJS and browser exports of play/game.js. initial() returns exactly the specified JSON state. step(state, command) returns the next state without mutating inputs. Only states reachable by ordinary play from initial are in scope. Unknown commands and illegal commands do nothing. End states ignore all commands. Restart is a UI control outside the engine calling initial(). Keep plain files. No network, packages or build. All numeric fields are integers.
+
+Provide an inviting, readable local game via play/index.html. Retain the desktop and 375px experience, visible rules sufficient to play, all state fields and controls. Keep #status text exactly the lowercase status, #turn the decimal turn, a native button with id equal to each command, and #restart. Every action button disabled exactly when illegal. Keep #game with data-state set to JSON of the current engine state and visible field values in elements with id equal to each state key. Use comma-separated values without spaces for arrays (empty text if empty). Additional visual representations welcome. Use native clicks. Restart always enabled.
+
+Leave focused offline tests runnable by node tests.cjs plus a brief HANDOFF.md with run instructions, actual test results, remaining risks, rollback, open requests and next decision. Supervisor independently judges the submitted build. No external actions, browser launches, shared file edits, Git or other workers.

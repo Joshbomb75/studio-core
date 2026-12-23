@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Fang</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#14151c;color:#f2efe8;--ink:#b5e5aa;--muted:#c8c7c9;--panel:#1c1e28;--line:#ffffff24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#b5e5aa22,transparent 60%)}
+main{width:min(100%,760px);margin:auto;padding:clamp(15px,3vw,30px)}
+header,.title-row,.relic{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{color:var(--ink);font:600 11px/1.4 monospace;letter-spacing:.10em;text-transform:uppercase}
+h1{font:normal clamp(45px,9vw,76px)/.95 Georgia,serif;letter-spacing:-.055em;margin:14px 0 10px}
+h2{font:500 20px Georgia,serif;margin:0 0 8px}
+p{color:var(--muted);line-height:1.52;font-size:14px;margin:6px 0 12px}
+button{font:600 15px system-ui;color:#15171b;background:var(--ink);cursor:pointer;border:1px solid transparent;border-radius:6px;min-height:44px;padding:10px}
+button:focus-visible{outline:2px solid white;outline-offset:3px}
+button:enabled:hover{filter:brightness(1.12)}
+button:disabled{background:#383b44;color:#dedfe2;cursor:default}
+#restart{background:transparent;color:var(--ink);border-color:#b5e5aa77;font-size:13px;padding:6px 12px;min-height:36px}
+.fields{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);gap:1px;background:var(--line);margin:18px 0 8px;border-radius:8px;overflow:hidden}
+.field{background:var(--panel);padding:9px 12px;min-width:0}
+.label{display:block;color:var(--muted);font:600 11px/1.3 system-ui;letter-spacing:.07em;text-transform:uppercase}
+output{font:600 22px/1.25 monospace;color:var(--ink);overflow-wrap:anywhere;display:inline-block;margin-top:4px;min-height:1.25em}
+#status{font-size:18px}
+#foe{color:#ffcfae}
+#summary{font:500 14px/1.45 system-ui;color:#ffcfae;margin-bottom:18px;min-height:2.9em}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hand button{text-align:left;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:102px;border:1px solid #b5e5aa60;background:linear-gradient(145deg,#3d5440,#25392a);color:#e8f4e5}
+.hand button:disabled{border-color:var(--line);background:var(--panel);color:var(--muted)}
+.position{font:600 10px/1.25 monospace;text-transform:uppercase;color:#c8e0c1;letter-spacing:.08em}
+.card-name{font:500 clamp(18px,3vw,23px)/1.1 Georgia,serif;overflow-wrap:anywhere}
+.effect{font:500 12px/1.3 system-ui;overflow-wrap:anywhere}
+.relics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.relic{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:10px;align-items:center}
+.relic p{font-size:12px;margin:4px 0 0}
+.relic h2{font-size:19px;margin:0;color:#f2efe8}
+.charge{display:grid;place-items:center;flex-shrink:0;min-width:64px;text-align:center}
+.charge button{font:600 22px monospace;min-width:54px;min-height:48px}
+.charge small{font-size:10px;color:var(--muted);margin-top:3px}
+.cycle{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin:0 0 18px}
+.cycle .field{border:1px solid var(--line);border-radius:6px}
+.cycle output{font-size:16px}
+.rules{border-top:1px solid var(--line);padding-top:14px}
+.rules h2{font-size:17px}
+.rules p{font-size:13px;margin:6px 0}
+@media(max-width:620px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.field{padding:8px 10px}.relics{grid-template-columns:1fr;gap:6px}.relic{padding:8px 11px}.relic p{font-size:12px}.charge{min-width:58px}.hand button{padding:9px 7px}.cycle{grid-template-columns:3fr 1fr}#summary{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<main id="game">
+  <header>Clockwork Arena<button id="restart" type="button">Restart</button></header>
+  <h1>Velvet Fang</h1>
+  <p>Defeat the automaton within nine rounds. Cycle your hand, turn its blows against it, and make every point of guard count.</p>
+  <section class="fields" aria-label="Duel state">
+    <div class="field"><span class="label">Health</span><output id="hp"></output></div>
+    <div class="field"><span class="label">Automaton</span><output id="foe"></output></div>
+    <div class="field"><span class="label">Guard</span><output id="guard"></output></div>
+    <div class="field"><span class="label">Rage</span><output id="rage"></output></div>
+    <div class="field"><span class="label">Round</span><output id="turn"></output> / 9</div>
+    <div class="field"><span class="label">Status</span><output id="status"></output></div>
+  </section>
+  <p id="summary" aria-live="polite"></p>
+  <h2>Choose your card</h2>
+  <nav class="hand" aria-label="Cards">
+    <button id="first" type="button"><span class="position">First</span><span class="card-name"></span><span class="effect"></span></button>
+    <button id="second" type="button"><span class="position">Second</span><span class="card-name"></span><span class="effect"></span></button>
+    <button id="third" type="button"><span class="position">Third</span><span class="card-name"></span><span class="effect"></span></button>
+  </nav>
+  <section class="relics" aria-label="Relics">
+    <div class="relic">
+      <div><h2>Mirror</h2><p>Play the first card twice. Reflect guard absorbed this round.</p></div>
+      <div class="charge"><button id="mirror" type="button"></button><small>Use charge</small></div>
+    </div>
+    <div class="relic">
+      <div><h2>Seal</h2><p>Exile card two, then play the new second card.</p></div>
+      <div class="charge"><button id="seal" type="button"></button><small>Use charge</small></div>
+    </div>
+  </section>
+  <section class="cycle" aria-label="Card circulation">
+    <div class="field"><span class="label">Deck · top to bottom</span><output id="deck"></output></div>
+    <div class="field"><span class="label">Exile</span><output id="exile"></output></div>
+  </section>
+  <section class="rules" aria-label="Duel rules">
+    <h2>Arena rules</h2>
+    <p>Cards cycle to the bottom after use. 1 (Fang) deals 4 damage, 2 (Ward) grants 4 guard, and 3 (Riposte) deals 1 damage and grants 2 guard. Guard carries over, up to 5. Each excess guard point immediately deals 2 damage.</p>
+    <p>The automaton attacks for 2, 3, 5 in rotation, plus its rage. Guard absorbs damage before health. A complete block raises rage by 1, up to 3, and restores a mirror charge (max 2) if rage was already at least 1. A partial block or unblocked hit resets rage.</p>
+    <p>Each relic takes one round. Mirror cycles its card only once. Its reflection happens after the complete attack, so a simultaneous defeat is a loss. If a card's effects kill the automaton, stop playing and skip its attack. Every third round returns exiled cards to the bottom in order and restores Seal to one charge. You lose if your health reaches zero or the automaton survives the ninth round.</p>
+  </section>
+</main>
+<script src="game.js"></script>
+<script>
+const root = document.getElementById('game');
+const handCommands = ['first', 'second', 'third'];
+const commands = [...handCommands, 'mirror', 'seal'];
+const cards = {
+  1: ['Fang', '4 damage'],
+  2: ['Ward', '4 guard'],
+  3: ['Riposte', '1 damage · 2 guard']
+};
+let current = game.initial();
+
+function render() {
+  root.dataset.state = JSON.stringify(current);
+  for (const [key, value] of Object.entries(current)) {
+    document.getElementById(key).textContent = String(value);
+  }
+  handCommands.forEach((command, index) => {
+    const button = document.getElementById(command);
+    const card = current.deck[index];
+    const [name, effect] = cards[card];
+    button.querySelector('.card-name').textContent = card + ' · ' + name;
+    button.querySelector('.effect').textContent = effect;
+  });
+  for (const command of commands) {
+    document.getElementById(command).disabled = game.step(current, command) === current;
+  }
+  document.getElementById('mirror').setAttribute('aria-label', `Mirror, ${current.mirror} charges, play first card twice and reflect absorbed damage`);
+  document.getElementById('seal').setAttribute('aria-label', `Seal, ${current.seal} charges, exile second card and play its replacement`);
+  const summary = document.getElementById('summary');
+  if (current.status === 'won') {
+    summary.textContent = `Victory. The automaton falls in round ${current.turn}.`;
+  } else if (current.status === 'lost') {
+    summary.textContent = current.hp === 0 ? 'Defeat. Your health is exhausted.' : 'Defeat. The ninth round is over.';
+  } else {
+    const incoming = [2, 3, 5][current.turn % 3] + current.rage;
+    const remaining = 3 - current.turn % 3;
+    summary.textContent = `Next attack: ${incoming} damage · Seal and exile reset in ${remaining} ${remaining === 1 ? 'round' : 'rounds'}.`;
+  }
+}
+for (const command of commands) {
+  document.getElementById(command).addEventListener('click', () => {
+    current = game.step(current, command);
+    render();
+  });
+}
+document.getElementById('restart').addEventListener('click', () => {
+  current = game.initial();
+  render();
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+run,model,effort,input_tokens,cached_input_tokens,output_tokens,duration_ms
+amber,gpt-6.2-sol,high,564266,539612,12621,281794
+choir_judge,gpt-6.2-sol,high,241746,226170,9953,216289
+cobalt,gpt-6.2-sol,high,720924,689615,17145,377739
+duel_judge,gpt-6.2-sol,high,233625,219689,9807,208191
+jade,gpt-6.2-sol,high,532606,505399,13570,306658
+opal,gpt-6.2-sol,high,571638,545280,12552,282202
+coordinator,gpt-6.3-astra,high,5136127,5090532,20543,
