@@ -464,7 +464,7 @@ async function exercise(game) {
   });
 }
 
-async function main() {
+async function main(suite = exercise) {
   let profile, child, cdp;
   try {
     const [play, screenshotDirectory] = process.argv.slice(2);
@@ -504,7 +504,7 @@ async function main() {
     const game = new Game(cdp, pathToFileURL(gameFile).href, screenshotDirectory);
     await game.dimensions(1280, 900);
     await game.open();
-    await exercise(game);
+    await suite(game, check, assert);
     result.ok = result.checks.length > 0 && result.checks.every(item => item.ok);
   } catch (error) {
     result.setupError = error.message;
@@ -532,4 +532,5 @@ async function main() {
   }
 }
 
-main();
+if (require.main === module) main();
+module.exports = { main };
