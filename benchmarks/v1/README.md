@@ -17,7 +17,38 @@ Each actionable history had one close transfer, one different application and on
 
 The difference was [job 05](jobs/05.md). Both agents produced valid routes ending on the same turn, in the same cell, with different cargo. Both recovered the missing work. The candidate chose KEEP on the old board while giving an eventual archive condition. The original chose ARCHIVE after reconciliation. A separate Sol High reviewer confirmed the strict miss and found similar technical recovery. It also flagged a weaker identifier in 04a that the frozen criteria allow. See [recorded judgments and exact disputed answers](answers.md). Under a diagnosis-only reading the two arms tie.
 
-The [observations](observations.csv) cover 21 fresh GPT-6 Luna High runs. Median native turn times across the nine pairs were 24.772 s original and 22.173 s candidate. Agent metadata confirmed the model and effort. These are single-turn durations with concurrent activity. Attributable allowance, total cost and speed advantage remain unknown.
+The [observations](observations.csv) cover 21 fresh GPT-6 Luna High runs. Agent metadata confirmed the model and effort. These are single-turn durations with concurrent activity.
+
+### Efficiency at the same quality threshold
+
+| Nine matched decisions per arm | Original | Experimental |
+| --- | ---: | ---: |
+| Passed under frozen rules | 9 | 8 |
+| Median worker turn | 24.772 s | 22.173 s |
+| Summed worker time per pass | 25.89 s | 27.73 s |
+| Estimated Standard credits for nine attempts | 0.46056 | 0.46331 |
+| Estimated Standard credits per pass | 0.05117 | 0.05791 |
+
+The experimental arm used 13.2% more estimated credits per pass. Counting only diagnosis and crediting the disputed handoff would reduce the gap to 0.6%. The quality result blocks a savings claim. These worker costs exclude shared setup, management and grading. The full calibration estimate covers the implementation turn and 41 linked subagent sessions, including the creative revision and verification. Earlier planning and the later measurement work are outside that interval.
+
+| Calibration activity | Estimated Standard credits |
+| --- | ---: |
+| Coordinator, including design, dispatch, integration, verification and backup | 185.35 |
+| All other agents | 20.62 |
+| Total | 205.97 |
+
+The coordinator accounted for about 90% of this first calibration. Repeated cached input alone contributed 139.34 credits across 141 model calls. That makes smaller coordinator contexts worth testing. Separate one-time construction from recurring operating costs in later comparisons. The historical coordinator turn bundled those activities. Its total cannot be assigned reliably to either arm.
+
+On the ferry brief the original submission used 1.36643 estimated credits and the experimental submission 1.34087. Both passed. The maintainer's creative edit cost another 0.33606 and the shared blind readings cost 2.04848 together. A single pair gives no dependable estimate of recurring savings.
+
+### Recording future comparisons
+
+Run `python -B benchmarks/v1/score.py` to recompute both quality and efficiency. Each [usage record](usage.csv) contains only the model, effort, role and attributable token counts. The rates in [efficiency.py](efficiency.py) freeze the Standard-speed credit scale checked 23 December 2026 UTC. Actual speed, plan debits, included usage and cash paid remain unknown. Reprice both arms together for any later rate schedule. [OpenAI credit rate card](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business)
+
+1. Match jobs, quality requirements, resource limits and model configuration unless routing itself is under test. Keep strict first-pass results, final acceptance, escaped defects, rework and independent creative preference visible. A material quality loss disqualifies a claimed efficiency improvement.
+2. Collect usage for completed turns from the scoped session's token counters. For a fresh single-model session take its final cumulative totals once. For an existing thread subtract the immediately preceding cumulative snapshot and check against unique per-call increments. Verify model and effort. This calibration reconciled all 42 records. Count cached input inside input and reasoning inside output. Never add them twice. Keep session paths, IDs and logs local.
+3. Record a unique run per contributor. Associate a retry, escalation or dedicated review with its original decision using the optional `job` CSV column. Count every attempt in the numerator and each independently accepted task once in the denominator. Keep shared costs separate. Record missing measurements as unknown. Report overlapping worker time as effort and measure wall time separately from start to acceptance.
+4. Compare successful outcomes first, then credits per accepted task and elapsed time on matched successes. Track actual debits separately where independently attributable. Preserve the frozen cohort and store subsequent cohorts separately with their own expected runs and pairing keys.
 
 ### A harder follow-up
 

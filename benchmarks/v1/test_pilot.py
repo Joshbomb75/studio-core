@@ -8,11 +8,38 @@ import unittest
 from pathlib import Path
 
 from prepare import HERE, digest, prepare
+from efficiency import efficiency
 
 GAMES = HERE / "games"
 
 
 class PilotTests(unittest.TestCase):
+    def test_cost_includes_failures_and_discounts_cache_once(self):
+        usage = [
+            dict(stage="decisions", run=name, model="gpt-6-luna",
+                 input_tokens=1000000, cached_input_tokens=600000, output_tokens=100000)
+            for name in ("01a", "01b", "02a", "02b")
+        ]
+        key = {row["run"]: {"candidate": row["run"].endswith("b")} for row in usage}
+        observations = {name: (name != "02b", 100) for name in key}
+        report = efficiency(key, observations, usage)
+        workers = report["paired decision workers"]
+        self.assertEqual(workers["original"]["credits per pass"], 2.4)
+        self.assertEqual(workers["candidate"]["credits per pass"], 4.8)
+        self.assertEqual(workers["candidate"]["summed worker ms per pass"], 200)
+        self.assertIsNone(report["calibration credits"])
+        retry = dict(usage[-1], run="repair", job="02b", stage="rework")
+        retried = efficiency(key, observations, usage + [retry])
+        self.assertEqual(retried["paired decision workers"]["candidate"]["credits per pass"], 7.2)
+        with self.assertRaises(ValueError):
+            efficiency(key, observations, usage + usage)
+        for partial in (usage[:-1], usage[:-1] + [dict(usage[-1], model="unpriced")]):
+            result = efficiency(key, observations, partial)
+            self.assertIsNone(result["paired decision workers"]["candidate"]["credits per pass"])
+        usage[0]["cached_input_tokens"] = 1000001
+        with self.assertRaises(ValueError):
+            efficiency(key, observations, usage)
+
     def play(self, game, args, status, fragment, directory=GAMES):
         result = subprocess.run(
             [sys.executable, "-B", str(directory / game), *args.split()],
