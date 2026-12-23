@@ -1,0 +1,1 @@
+Before closing an item or retiring a brief, reconcile each independently actionable outcome against accepted delivery evidence, an explicit disposition, or an open or deferred queue item. Inspect the original request when its queue summary combines several outcomes. Split related outcomes only when their status or next action differs. Retain source references in existing records.

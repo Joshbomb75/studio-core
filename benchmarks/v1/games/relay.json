@@ -1,0 +1,18 @@
+{
+  "entry_costs": {
+    "default": 1,
+    "~": 1
+  },
+  "levels": {
+    "vault": {
+      "layout": ["S.~.", "A#B.", "...T"],
+      "resonance": 7,
+      "call": "AB"
+    },
+    "gallery": {
+      "layout": [".A..", "S#~T", ".B.."],
+      "resonance": 9,
+      "call": "BA"
+    }
+  }
+}
