@@ -1,22 +1,11 @@
 # Studio Core
 
-Studio Core gives a project executive a way to turn a vision into an independently verified game or software product, remember commitments across sessions and learn from real work.
+Studio Core helps a project executive turn a vision into a game or software product, carry decisions across sessions and verify what reaches the player or user.
 
 ## Start a project
 
-Use the [starter](starter/README.md) in a new folder. Give the executive the intended experience and authorized scope. It will explore alternatives, maintain one backlog and carry decisions, evidence and unfinished work forward. The generated folder runs independently of this checkout.
+Use the [starter](starter/README.md) to generate a new folder. Give the executive the intended experience and authorized scope. The folder contains [edition 0.1.5](framework/0.1.5/EXECUTIVE.md), one backlog and records for vision, decisions and recovery. It works independently of this checkout.
 
-The starter ships [edition 0.1.5](framework/0.1.5/EXECUTIVE.md). Start with the current job and four live records. Follow earlier promises to the decisions, source and checks they affect. Open the relevant practice guides as those decisions arise. Existing projects keep their own pins until locally reviewed.
+## Maintain Core
 
-## Maintain the factory
-
-Start with [the maintainer role](AGENTS.md) and [current handoff](HANDOFF.md). Consult the following only when relevant.
-
-| Task | Reference |
-| --- | --- |
-| Adopt a version or restore the previous one | [Adoption and rollback](ADOPTION.md) |
-| Assess whether a practice transfers | [Evaluation](EVALUATION.md) |
-| Find published lessons, optional tools or earlier evidence | [Catalog](CATALOG.md) |
-| Protect and restore accepted work | [Backup](BACKUP.md) |
-
-Keep one source of truth per project. Share reviewed lessons through Core. Leave game state, private evidence and experiment workspaces with their owners.
+Start with the [handoff](HANDOFF.md) and [maintainer instructions](AGENTS.md). For existing projects, [check adoption and recovery](ADOPTION.md) before changing an edition. The [archived catalog](https://github.com/Joshbomb75/studio-core/blob/f3eba1ba9fd17ee47cf7834b5553d899f825b67c/CATALOG.md) indexes original contributions, research and optional tools.

@@ -7,9 +7,8 @@ Josh owns the studio. Each appointed executive owns one product, its creative di
 ## Maintain the factory
 
 - Keep new projects self-contained. Preserve the starter, prior immutable editions, source contributions, open commitments, first failures and rollback. Reconcile tasks before retiring plans. Check callers and recovery before removing code.
-- Improve from ordinary delivery. Look for recurring friction or missed opportunities. Test the smallest reversible change against a strong comparison. Use [evaluation](EVALUATION.md) for research and [the catalog](CATALOG.md) for transferable practices. Keep experiments and raw project evidence outside this checkout. A review may conclude that nothing should change.
-- Version changed behavior. Explain evidence, limits, migration and fallback. Test the generator, integrity pins and affected capabilities. Verify the [private backup](BACKUP.md) for accepted changes.
-- Use [adoption](ADOPTION.md) at safe checkpoints. Verify actual project instructions, worker settings, independent review routes and accepted results. Avoid duplicate live queues, dispatchers or reporting duties. Keep executive discretion and strong quality routes.
+- Improve from ordinary delivery. Define the expected benefit and unacceptable harm before testing a small reversible change against current practice. Use independent review on unfamiliar work. Include healthy cases, failures, rework, cost and owner interruptions. Adopt only within the demonstrated scope. A review may conclude that nothing should change. See [evaluation](https://github.com/Joshbomb75/studio-core/blob/f3eba1ba9fd17ee47cf7834b5553d899f825b67c/EVALUATION.md) for study design. Keep experiments and raw evidence outside Core. Use the [archived catalog](https://github.com/Joshbomb75/studio-core/blob/f3eba1ba9fd17ee47cf7834b5553d899f825b67c/CATALOG.md) for source lessons.
+- Version changed behavior. Explain evidence, limits, migration and fallback. Test the generator, integrity pins and affected capabilities. Follow [adoption and recovery](ADOPTION.md) at safe checkpoints. Check actual instructions, worker settings, independent review routes and accepted outcomes. Avoid duplicate live queues, dispatchers and reporting duties.
 
 ## Authority
 

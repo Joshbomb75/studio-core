@@ -1,9 +1,0 @@
-{
-  "name": "windows-preview",
-  "sha256": {
-    "Preview.cs": "3dede23a60d39b7aa99ee1cc8b2c9fbdc1c0a03fa270ff583e20d44083dcf5a2",
-    "README.md": "c05c455924c85d7eaee71e59e41fa84147f538b7b7b4a441ad21037d8c573604",
-    "check.py": "2eea8c16b7d08ad72c42e5dfb1982215e5c157af9c46ae12e469c1866b4ca5a0"
-  },
-  "version": "0.1.0"
-}
