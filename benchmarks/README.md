@@ -1,6 +1,6 @@
-# Studio Core benchmark handoff
+# Studio Core evaluation archive
 
-**Start here for experiments.** Josh wants evidence that the studio gets better at delivering games across projects. Maintain [Studio Core 0.1.3](../framework/0.1.3/EXECUTIVE.md) as the frozen reference. A trial packet never changes active onboarding. The [current studio handoff](../HANDOFF.md) governs authority. The [research design](../research/STUDIO-CORE-BENCHMARKS.md) explains paired learning, executive effectiveness and the longer Project 100 comparison.
+**Historical evidence for review and reproduction.** These comparisons used [Studio Core 0.1.3](../framework/0.1.3/EXECUTIVE.md) as their reference. Their assignments, proposed follow-ups and scoring choices belong to that research. Start a new investigation from the [evaluation principles](../EVALUATION.md) and [current studio handoff](../HANDOFF.md). The [original research design](../research/STUDIO-CORE-BENCHMARKS.md) explains the rationale and longer Project 100 comparison.
 
 ## Evidence so far
 
@@ -46,7 +46,7 @@ node benchmarks/v5/browser.cjs dock benchmarks/v3/results/control/play
 
 Some older **onboarding** runs depended on ignored local records. Trial 6 starts from archived games, tests and briefs so its matched inputs regenerate without those records. Do not replace missing earlier records with a reconstruction presented as original evidence.
 
-## Run a fresh comparison
+## Methods used in this research program
 
 1. Pick one proposed change and a failure mechanism with headroom. Keep known cases for regression. Reserve unrelated future work to test transfer. Define the scoring unit, stopping point, model budget and acceptance criteria in advance.
 2. Freeze the guide, private starting bytes, independent judge and fault witnesses. Compare arm inventories. Only intended inputs may differ. Never put labels, outcomes, hidden checks or a repair in participant folders. Use fresh contexts. Isolation here was by instruction within a shared workspace.

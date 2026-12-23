@@ -31,14 +31,7 @@ This index separates common active guidance from source contributions, optional 
 
 ## Advisory research
 
-- [Benchmark handoff and replay guide](benchmarks/README.md) covers methods, results and handoff across trials 1–6. [Paired adversarial QA](benchmarks/v6/README.md) resolved migration failures in both reviewed builds at 2.17 times the direct cost. Solo engineers found complementary defects. No full release acceptance or framework promotion.
-
-- [Mutation trial 5 and cross-shift replay](benchmarks/v5/README.md) compare independent expected-result checks with 0.1.3 on two new games and revisit the interrupted migration with three fresh successors. Includes a separate 12-fault persistence challenge, individual witnesses, replay tools and scoped cost evidence.
-
-- [Transfer pilot 4](benchmarks/v4/README.md) tests one experimental delivery paragraph on two unrelated games. Both editions passed every hidden interaction and detected 9/10 injected faults. The same guard error escaped both test suites. Lower observed coordination cost, no promotion.
-- [Technical delivery trial 3 and diagnostic 3.1](benchmarks/v3/README.md) cover a two-shift game upgrade, conflicting saves and recovery. Both submissions passed the planned suite and silently hid prior progress after interrupted migrations. Includes reproducible failures, an isolated correction and separate cost evidence.
-- [Technical delivery trial 2.0](benchmarks/v2/README.md) measures defect discovery, real implementation, task custody, cold handoff, visual and behavioral QA, and cost. Both private browser games passed. The three experimental delivery edits remain unpromoted.
-- [Studio-Core benchmark program](research/STUDIO-CORE-BENCHMARKS.md) and [first calibration](benchmarks/v1/README.md) cover process learning, three runnable game fixtures, paired decisions and blind evaluation of creative coherence. Experimental guidance stays in trial packets. See the calibration for observed ceiling effects and limits.
+- [Evaluation principles](EVALUATION.md) describe the studio's learning goals and how to judge whether a change generalizes. The [evidence archive](benchmarks/README.md) is available for historical review and reproduction.
 - [Creative model routing — 21 December 2026](research/CREATIVE-MODEL-ROUTING-2026-12-21.md): public creative-writing and model guidance, the bounded studio trial, and proposed selective routing for creative exploration. Not a qualified creative-quality comparison or a new mandatory process.
 - [Model-agnostic routing feasibility - 21 December 2026](research/MODEL-AGNOSTIC-ROUTING-2026-12-21.md): documented Codex provider limits, optional external consultation route, qualification and boundaries. Research only; no provider enabled or paid trial performed.
 - [Verify delivery where users find it — 22 December 2026](research/DELIVERY-SURFACE-REVIEW-2026-12-22.md): independently checked public artifact, entry-point and evidence metadata; adverse cases distinguish exact targets, visible labels and semantic claims. Portable advisory for recovering partial delivery.

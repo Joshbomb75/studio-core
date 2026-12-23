@@ -11,6 +11,7 @@ The goal: a new project can inherit the studio's proven creative, engineering, d
 | Surface | Purpose |
 | --- | --- |
 | [DevOps handoff](HANDOFF.md) | Current factory state, priorities and next permitted work; read first when resuming Studio-Core |
+| [How Studio Core learns](EVALUATION.md) | Evaluate improvements across diverse work and decide how far the evidence applies |
 | [Framework 0.1.3](framework/0.1.3/EXECUTIVE.md) | Current canonical operating foundation, with linked discipline guides |
 | [New project starter](starter/README.md) | Create a clean, self-contained project from a pinned factory edition |
 | [Adoption and qualification](ADOPTION.md) | Incremental evaluation and transition of Apex Riviera and Project Horizon |
