@@ -1,0 +1,8 @@
+run,model,effort,input_tokens,cached_input_tokens,output_tokens,duration_ms
+cedar,gpt-6.2-sol,high,662906,623533,6604,159836
+iron,gpt-6.2-sol,high,675974,635258,10587,243352
+iron_qa,gpt-6.2-sol,high,717452,675965,9689,221869
+pearl,gpt-6.2-sol,high,575825,537475,11128,248312
+slate,gpt-6.2-sol,high,938929,893821,11085,257137
+slate_qa,gpt-6.2-sol,high,416553,384207,8155,183192
+coordinator,gpt-6.3-astra,high,6538980,6503842,15003,

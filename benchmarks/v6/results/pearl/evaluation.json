@@ -1,0 +1,49 @@
+{
+  "final": {
+    "total": 31,
+    "failed": []
+  },
+  "before": {
+    "total": 6,
+    "failed": [
+      "an unconfirmed durable action survives a remote disjoint voyage and later local edit",
+      "remote restart of an unconfirmed durable action must not resurrect the old voyage",
+      "migration with unconfirmed initialization merges a later remote visitor and preserves legacy",
+      "repair of one slot and an unconfirmed undo preserve both remote and local histories"
+    ]
+  },
+  "mutations": [
+    "detected",
+    "detected",
+    "missed",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "unreached"
+  ],
+  "rules": {
+    "ok": true,
+    "checks": 6555,
+    "modes": {
+      "spring": {
+        "reachable": 104,
+        "transitions": 520,
+        "won": 2,
+        "lost": 285,
+        "finalTurnWin": "EESN.EEEESSS.S"
+      },
+      "neap": {
+        "reachable": 120,
+        "transitions": 600,
+        "won": 1,
+        "lost": 307,
+        "finalTurnWin": "EESSEEEENNSSSS"
+      }
+    }
+  }
+}

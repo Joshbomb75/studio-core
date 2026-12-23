@@ -1,0 +1,16 @@
+{
+  "slate": {
+    "total": 4,
+    "failed": [
+      "recovery from unavailable initial reads must not hide a legacy visitor A",
+      "a refused legacy read after a confirmed missing v2 must not suppress the legacy fallback on retry"
+    ]
+  },
+  "cedar": {
+    "total": 3,
+    "failed": [
+      "a refused write cannot acknowledge an identical later write by another screen",
+      "a remote repair of a clean sibling can merge into a local healthy-slot edit"
+    ]
+  }
+}

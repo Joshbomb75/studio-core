@@ -1,0 +1,36 @@
+[
+  {
+    "name": "restart/other visitor",
+    "ok": false,
+    "error": "Restarted voyage silently replaced",
+    "evidence": {
+      "turn": 1,
+      "ui": {
+        "warning": "",
+        "recovery": false,
+        "visitor": "a",
+        "redo": true,
+        "undo": false
+      },
+      "remote": "{\"version\":2,\"rev\":4,\"active\":\"b\",\"slots\":{\"a\":{\"mode\":\"spring\",\"route\":\"E\",\"cursor\":1},\"b\":{\"mode\":\"spring\",\"route\":\".\",\"cursor\":1}}}",
+      "after": "{\"version\":2,\"rev\":5,\"active\":\"a\",\"slots\":{\"a\":{\"mode\":\"spring\",\"route\":\"E\",\"cursor\":1},\"b\":{\"mode\":\"spring\",\"route\":\".\",\"cursor\":1}}}"
+    }
+  },
+  {
+    "name": "restart/same visitor",
+    "ok": false,
+    "error": "Restarted voyage silently replaced",
+    "evidence": {
+      "turn": 2,
+      "ui": {
+        "warning": "",
+        "recovery": false,
+        "visitor": "a",
+        "redo": true,
+        "undo": false
+      },
+      "remote": "{\"version\":2,\"rev\":3,\"active\":\"a\",\"slots\":{\"a\":{\"mode\":\"spring\",\"route\":\"E.\",\"cursor\":2},\"b\":{\"mode\":\"spring\",\"route\":\"\",\"cursor\":0}}}",
+      "after": "{\"version\":2,\"rev\":5,\"active\":\"a\",\"slots\":{\"a\":{\"mode\":\"spring\",\"route\":\"E.\",\"cursor\":2},\"b\":{\"mode\":\"spring\",\"route\":\"\",\"cursor\":0}}}"
+    }
+  }
+]

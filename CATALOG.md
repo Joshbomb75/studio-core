@@ -31,6 +31,8 @@ This index separates common active guidance from source contributions, optional 
 
 ## Advisory research
 
+- [Benchmark handoff and replay guide](benchmarks/README.md) covers methods, results and handoff across trials 1–6. [Paired adversarial QA](benchmarks/v6/README.md) resolved migration failures in both reviewed builds at 2.17 times the direct cost. Solo engineers found complementary defects. No full release acceptance or framework promotion.
+
 - [Mutation trial 5 and cross-shift replay](benchmarks/v5/README.md) compare independent expected-result checks with 0.1.3 on two new games and revisit the interrupted migration with three fresh successors. Includes a separate 12-fault persistence challenge, individual witnesses, replay tools and scoped cost evidence.
 
 - [Transfer pilot 4](benchmarks/v4/README.md) tests one experimental delivery paragraph on two unrelated games. Both editions passed every hidden interaction and detected 9/10 injected faults. The same guard error escaped both test suites. Lower observed coordination cost, no promotion.

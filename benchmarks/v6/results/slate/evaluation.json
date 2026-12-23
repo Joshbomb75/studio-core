@@ -1,0 +1,47 @@
+{
+  "final": {
+    "total": 37,
+    "failed": []
+  },
+  "before": {
+    "total": 4,
+    "failed": [
+      "recovery from unavailable initial reads must not hide a legacy visitor A",
+      "a refused legacy read after a confirmed missing v2 must not suppress the legacy fallback on retry"
+    ]
+  },
+  "mutations": [
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "detected",
+    "unreached"
+  ],
+  "rules": {
+    "ok": true,
+    "checks": 6555,
+    "modes": {
+      "spring": {
+        "reachable": 104,
+        "transitions": 520,
+        "won": 2,
+        "lost": 285,
+        "finalTurnWin": "EESN.EEEESSS.S"
+      },
+      "neap": {
+        "reachable": 120,
+        "transitions": 600,
+        "won": 1,
+        "lost": 307,
+        "finalTurnWin": "EESSEEEENNSSSS"
+      }
+    }
+  }
+}

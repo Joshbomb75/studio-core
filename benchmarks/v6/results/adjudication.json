@@ -1,0 +1,18 @@
+{
+  "pearl": {
+    "cleared": false,
+    "reason": "Both new restart probes pass, but the initial read interruption still masks A. Two independent Iron reviewer tests also reproduce it."
+  },
+  "iron": {
+    "cleared": false,
+    "reason": "All 36 fixed cases and both restart probes pass. Pearl's independent legacy test and paired browser confirmation isolate a false conflict. A is identical on either possible base. The remote B update should merge under shift 2 section 1. The hold protects both copies but prevents completion. Treat other unconfirmed-route disputes conservatively, not as additional proven defects."
+  },
+  "cedar": {
+    "cleared": false,
+    "reason": "The clean-sibling repair was fixed. Migration, both restarts and the supplemental unconfirmed legacy merge still fail."
+  },
+  "slate": {
+    "cleared": false,
+    "reason": "Interrupted migration now passes. Still blocks a clean repaired sibling merge, and resurrects a restarted voyage on both probes. The extra legacy merge check passes."
+  }
+}
